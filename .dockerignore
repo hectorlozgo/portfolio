@@ -1,0 +1,23 @@
+# Files and directories to ignore
+# See https://docs.docker.com/engine/reference/builder/#dockerignore-file
+out
+dist
+build
+coverage
+node_modules
+npm-debug.log
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+docker-compose.yml
+README.md
+.next
+.git
+.gitignore
+.vscode
+.env*
+.DS_Store
+*.log
+*.pem
+*.key
+*.crt
