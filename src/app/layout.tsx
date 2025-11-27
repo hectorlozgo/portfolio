@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { lusitanaSerif, montserratSans } from './fonts'
+import { ThemeProvider } from '@/components/layout/theme-provider'
+import { ThemeToggle } from '@/components/layout/theme-toggle'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -14,11 +16,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="es" suppressHydrationWarning>
       <body
-        className={`bg-background text-foreground font-sans ${montserratSans.variable} ${lusitanaSerif.variable} antialiased`}
+        className={`font-sans ${montserratSans.variable} ${lusitanaSerif.variable} antialiased`}
       >
-        {children}
+        <ThemeProvider>
+          <ThemeToggle />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   )
