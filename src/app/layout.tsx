@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { lusitanaSerif, montserratSans } from './fonts'
+import { lusitana, montserrat } from './fonts'
 import { ThemeProvider } from '@/components/layout/theme-provider'
-import { ThemeToggle } from '@/components/layout/theme-toggle'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -18,12 +17,9 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body
-        className={`font-sans ${montserratSans.variable} ${lusitanaSerif.variable} antialiased`}
+        className={`font-sans ${montserrat.variable} ${lusitana.variable} antialiased`}
       >
-        <ThemeProvider>
-          <ThemeToggle />
-          {children}
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   )
