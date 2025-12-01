@@ -3,29 +3,39 @@
 import { useTheme } from 'next-themes'
 import { Moon, Sun } from 'lucide-react'
 
-type ThemeLabelInfo = 'Cambiar a tema claro' | 'Cambiar a tema oscuro'
-
 export function ThemeToggle() {
-  const { theme, systemTheme, setTheme } = useTheme()
+  const { theme, setTheme } = useTheme()
 
-  const current = theme === 'system' ? systemTheme : theme
-  if (!current) return null
+  const isDark = theme === 'dark'
 
-  const isDark = current === 'dark'
-  const label: ThemeLabelInfo = isDark
-    ? 'Cambiar a tema claro'
-    : 'Cambiar a tema oscuro'
   const handleTheme = () => {
     setTheme(isDark ? 'light' : 'dark')
   }
 
   return (
-    <button onClick={handleTheme} title={label} aria-label={label}>
-      {isDark ? (
-        <Sun className="h-5 w-5" color="yellow" />
-      ) : (
-        <Moon className="h5 w-5" />
-      )}
+    <button
+      className="relative group p-2.5 rounded-full bg-secondary/80 backdrop-blur-sm border border-none hover:border-accent/50 transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-accent/20"
+      onClick={handleTheme}
+      aria-label="Cambiar tema"
+    >
+      <div className="relative w-5 h-5">
+        <Sun
+          className={`absolute inset-0 text-accent transition-all duration-500 ${
+            theme === 'dark'
+              ? 'rotate-90 scale-0 opacity-0'
+              : 'rotate-0 scale-100 opacity-100'
+          }`}
+          size={20}
+        />
+        <Moon
+          className={`absolute inset-0 text-gray transition-all duration-500 ${
+            theme === 'dark'
+              ? 'rotate-0 scale-100 opacity-100'
+              : '-rotate-90 scale-0 opacity-0'
+          }`}
+          size={20}
+        />
+      </div>
     </button>
   )
 }
