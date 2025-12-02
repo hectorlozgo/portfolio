@@ -58,79 +58,81 @@ const Navbar = () => {
   ]
 
   return (
-    <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-primary/90 backdrop-blur-md shadow-lg py-4'
-          : 'bg-transparent py-6'
-      }`}
-    >
-      <div className="container-custom flex justify-between items-center">
-        <a
-          href="#"
-          className="flex items-center gap-2 text-2xl font-bold font-heading text-text-main"
-        >
-          <Code2 className="text-accent" size={32} />
-          <span>
-            hectorlozgo.<span className="text-accent">dev</span>
-          </span>
-        </a>
-
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`font-medium transition-colors ${
-                activeSection === link.id
-                  ? 'text-accent'
-                  : 'text-text-muted hover:text-accent'
-              }`}
-            >
-              {link.name}
-            </a>
-          ))}
-          <Socials />
-          <ThemeToggle />
-        </div>
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center gap-4">
-          <ThemeToggle />
-
-          <button
-            className="text-text-main hover:text-accent transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
+    <header>
+      <nav
+        className={`fixed w-full z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-primary/90 backdrop-blur-md shadow-lg py-4'
+            : 'bg-transparent py-6'
+        }`}
+      >
+        <div className="container-custom flex justify-between items-center">
+          <a
+            href="#"
+            className="flex items-center gap-2 text-2xl font-bold font-heading text-text-main"
           >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-        </div>
-      </div>
+            <Code2 className="text-accent" size={32} />
+            <h1>
+              hectorlozgo.<span className="text-accent">dev</span>
+            </h1>
+          </a>
 
-      {/* Mobile Menu Overlay */}
-      {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-secondary border-t border-slate-800 shadow-xl">
-          <div className="flex flex-col p-4 space-y-4">
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className={`font-medium py-2 px-4 rounded-lg transition-colors ${
+                className={`font-medium transition-colors ${
                   activeSection === link.id
-                    ? 'bg-primary text-accent'
-                    : 'text-text-muted hover:text-accent hover:bg-primary'
+                    ? 'text-accent'
+                    : 'text-text-muted hover:text-accent'
                 }`}
-                onClick={() => setIsOpen(false)}
               >
                 {link.name}
               </a>
             ))}
             <Socials />
+            <ThemeToggle />
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center gap-4">
+            <ThemeToggle />
+
+            <button
+              className="text-text-main hover:text-accent transition-colors"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
           </div>
         </div>
-      )}
-    </nav>
+
+        {/* Mobile Menu Overlay */}
+        {isOpen && (
+          <div className="md:hidden absolute top-full left-0 w-full bg-secondary border-t border-slate-800 shadow-xl">
+            <div className="flex flex-col p-4 space-y-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`font-medium py-2 px-4 rounded-lg transition-colors ${
+                    activeSection === link.id
+                      ? 'bg-primary text-accent'
+                      : 'text-text-muted hover:text-accent hover:bg-primary'
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </a>
+              ))}
+              <Socials />
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
   )
 }
 

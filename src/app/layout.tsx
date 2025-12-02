@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { lusitana, montserrat } from './fonts'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import './globals.css'
+import Footer from '@/components/ui/footer'
+import Navbar from '@/components/ui/navbar'
 
 export const metadata: Metadata = {
   title: 'Hector Lozano - Full Stack Developer',
@@ -19,7 +21,11 @@ export default function RootLayout({
       <body
         className={`font-sans ${montserrat.variable} ${lusitana.variable} antialiased`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )
