@@ -1,8 +1,5 @@
-import { Github, Linkedin, Mail } from 'lucide-react'
-/**
- *
- * TODO: Install a new lib for icons officials (Linkedin, Github, etc...)
- */
+import { Github, Linkedin, Mail } from '@/icons'
+
 export default function Socials() {
   return (
     <div className="flex gap-6 justify-end">
@@ -13,7 +10,7 @@ export default function Socials() {
         aria-label="Enlace a Github"
         className="text-text-muted hover:text-accent transition-colors"
       >
-        <Github size={20} />
+        <Github />
       </a>
       <a
         href="https://www.linkedin.com/in/hectorlozgo/"
@@ -22,14 +19,14 @@ export default function Socials() {
         aria-label="Enlace a Linkedin"
         className="text-text-muted hover:text-accent transition-colors"
       >
-        <Linkedin size={20} />
+        <Linkedin />
       </a>
       <a
         href="mailto:hectorlozgo@gmail.com"
         className="text-text-muted hover:text-accent transition-colors"
         aria-label="Enviar email"
       >
-        <Mail size={20} />
+        <Mail />
       </a>
     </div>
   )

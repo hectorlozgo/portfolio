@@ -1,0 +1,44 @@
+import { Icon } from '@iconify/react'
+import type { IconProps } from '@iconify/react'
+
+type IconWithoutName = Omit<IconProps, 'icon'>
+
+export const Sun = (props: IconWithoutName) => (
+  <Icon
+    icon="line-md:sunny-filled-loop-to-moon-filled-loop-transition"
+    width={20}
+    {...props}
+  />
+)
+
+export const Moon = (props: IconWithoutName) => (
+  <Icon
+    icon="line-md:moon-filled-alt-to-sunny-filled-loop-transition"
+    width={20}
+    {...props}
+  />
+)
+
+export const Linkedin = (props: IconWithoutName) => (
+  <Icon icon="line-md:linkedin" width={20} {...props} />
+)
+
+export const Github = (props: IconWithoutName) => (
+  <Icon icon="line-md:github" width={20} {...props} />
+)
+
+export const Mail = (props: IconWithoutName) => (
+  <Icon icon="line-md:email" width={20} {...props} />
+)
+
+export const Close = (props: IconWithoutName) => (
+  <Icon icon="line-md:close" width={20} {...props} />
+)
+
+export const Menu = (props: IconWithoutName) => (
+  <Icon icon="line-md:close-to-menu-alt-transition" width={20} {...props} />
+)
+
+export const Code = (props: IconWithoutName) => (
+  <Icon icon="lucide:code-xml" width={20} {...props} />
+)

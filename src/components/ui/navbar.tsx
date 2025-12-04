@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X, Code2 } from 'lucide-react'
+import { Close, Code, Menu } from '@/icons'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
 import Socials from './socials'
 
@@ -71,7 +71,7 @@ const Navbar = () => {
             href="#"
             className="flex items-center gap-2 text-2xl font-bold font-heading text-text-main"
           >
-            <Code2 className="text-accent" size={32} />
+            <Code className="text-accent" width={32} />
             <h1>
               hectorlozgo.<span className="text-accent">dev</span>
             </h1>
@@ -97,14 +97,14 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-4">
+          <div className="md:hidden flex items-center gap-8">
             <ThemeToggle />
 
             <button
               className="text-text-main hover:text-accent transition-colors"
               onClick={() => setIsOpen(!isOpen)}
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
+              {isOpen ? <Close width={24} /> : <Menu width={24} />}
             </button>
           </div>
         </div>
