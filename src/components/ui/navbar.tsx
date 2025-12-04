@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { Close, Code, Menu } from '@/icons'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
 import Socials from './socials'
+import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -67,15 +68,22 @@ const Navbar = () => {
         }`}
       >
         <div className="container-custom flex justify-between items-center">
-          <a
-            href="#"
-            className="flex items-center gap-2 text-2xl font-bold font-heading text-text-main"
-          >
-            <Code className="text-accent" width={32} />
-            <h1>
-              hectorlozgo.<span className="text-accent">dev</span>
-            </h1>
-          </a>
+          <Tooltip>
+            <TooltipTrigger>
+              <a
+                href="#"
+                className="flex items-center gap-2 text-2xl font-bold font-heading text-text-main"
+              >
+                <Code className="text-accent" width={32} />
+                <h1>
+                  hectorlozgo.<span className="text-accent">dev</span>
+                </h1>
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Inicio</p>
+            </TooltipContent>
+          </Tooltip>
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">

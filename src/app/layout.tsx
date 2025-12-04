@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/layout/theme-provider'
 import './globals.css'
 import Footer from '@/components/ui/footer'
 import Navbar from '@/components/ui/navbar'
+import { TooltipProvider } from '@/components/ui/tooltip'
 
 export const metadata: Metadata = {
   title: 'Hector Lozano - Full Stack Developer',
@@ -18,15 +19,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body
-        className={`font-sans ${montserrat.variable} ${lusitana.variable} antialiased`}
-      >
-        <ThemeProvider>
-          <Navbar />
-          {children}
-          <Footer />
-        </ThemeProvider>
-      </body>
+      <TooltipProvider delayDuration={200}>
+        <body
+          className={`font-sans ${montserrat.variable} ${lusitana.variable} antialiased`}
+        >
+          <ThemeProvider>
+            <Navbar />
+            {children}
+            <Footer />
+          </ThemeProvider>
+        </body>
+      </TooltipProvider>
     </html>
   )
 }
