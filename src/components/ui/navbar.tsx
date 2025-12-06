@@ -63,7 +63,7 @@ const Navbar = () => {
       <nav
         className={`fixed w-full z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-primary/90 backdrop-blur-md shadow-lg py-4'
+            ? 'bg-primary/30 backdrop-blur-md shadow-lg py-4'
             : 'bg-transparent py-6'
         }`}
       >
@@ -93,8 +93,8 @@ const Navbar = () => {
                 href={link.href}
                 className={`font-medium transition-colors ${
                   activeSection === link.id
-                    ? 'text-accent'
-                    : 'text-text-muted hover:text-accent'
+                    ? 'text-cyan-400'
+                    : 'text-text-main hover:text-accent-hover'
                 }`}
               >
                 {link.name}

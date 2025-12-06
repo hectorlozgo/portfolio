@@ -21,7 +21,7 @@ export default function Hero() {
               Desarrollador Full Stack
             </span>
           </h1>
-          <p className="text-xl text-text-muted max-w-lg">
+          <p className="text-xl max-w-lg">
             Transformo ideas en experiencias digitales excepcionales.
             Experiencia en construir aplicaciones web modernas, escalables y de
             alto rendimiento. Apasionado por la optimización y la mejora
@@ -61,10 +61,12 @@ export default function Hero() {
             <div className="absolute inset-0 bg-primary bg-size-[30px_30px]"></div>
             <div className="text-center p-8 relative z-20">
               <div className="relative w-40 h-40 bg-linear-to-tr from-cyan-500 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform duration-500">
-                <Avatar className="h-38 w-38">
-                  <AvatarImage src="avatar.webp" alt="Avatar" />
-                  <AvatarFallback></AvatarFallback>
-                </Avatar>
+                <Link href={'#about'}>
+                  <Avatar className="h-38 w-38">
+                    <AvatarImage src="avatar.webp" alt="Avatar" />
+                    <AvatarFallback>Avatar</AvatarFallback>
+                  </Avatar>
+                </Link>
                 {/* Badge */}
                 <Badge className="absolute top-3 right-5 bg-emerald-500 h-3.5 aspect-square rounded-full p-0 border border-white/20" />
               </div>

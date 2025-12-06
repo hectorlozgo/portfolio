@@ -41,20 +41,18 @@ export function ThemeToggle() {
           <div className="relative w-5 h-5">
             <Sun
               className={clsx(
-                'absolute inset-0 transition-transform duration-500',
+                'absolute inset-0 transition-transform duration-300 text-slate-700',
                 isDark
                   ? 'rotate-90 scale-0 opacity-0'
-                  : 'rotate-0 scale-100 opacity-100',
-                'text-main'
+                  : 'rotate-0 scale-100 opacity-100'
               )}
             />
             <Moon
               className={clsx(
-                'absolute inset-0 transition-transform duration-500',
+                'absolute inset-0 transition-transform duration-300 text-text-main',
                 isDark
                   ? 'rotate-0 scale-100 opacity-100'
-                  : '-rotate-90 scale-0 opacity-0',
-                'text-gray'
+                  : '-rotate-90 scale-0 opacity-0'
               )}
             />
           </div>
