@@ -42,3 +42,15 @@ export const Menu = (props: IconWithoutName) => (
 export const Code = (props: IconWithoutName) => (
   <Icon icon="lucide:code-xml" width={20} {...props} />
 )
+
+export const Briefcase = (props: IconWithoutName) => (
+  <Icon icon="line-md:briefcase-check-twotone" width={24} {...props} />
+)
+
+export const Map = (props: IconWithoutName) => (
+  <Icon icon="line-md:map-marker-alt-twotone" width={24} {...props} />
+)
+
+export const Download = (props: IconWithoutName) => (
+  <Icon icon="line-md:download-twotone" width={24} {...props} />
+)
