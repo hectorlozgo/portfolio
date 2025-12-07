@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { lusitana, montserrat } from './fonts'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import Header from '@/components/ui/header'
 import Background from '@/components/layout/background'
-import Navbar from '@/components/ui/navbar'
 import Footer from '@/components/ui/footer'
 import './globals.css'
 
@@ -26,7 +26,7 @@ export default function RootLayout({
         >
           <ThemeProvider>
             <Background />
-            <Navbar />
+            <Header />
             {children}
             <Footer />
           </ThemeProvider>

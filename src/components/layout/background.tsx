@@ -14,7 +14,7 @@ export default function Background() {
   return (
     <div className="fixed inset-0 pointer-events-none z-0">
       {/* Static CSS Gradient Skeleton - Visible Instantly */}
-      <div className="absolute inset-0 bg-linear-to-b from-[var(--bg-gradient-from)] to-[var(--bg-gradient-to)] opacity-20" />
+      <div className="absolute inset-0 bg-linear-to-b from-(--bg-gradient-from) to-(--bg-gradient-to) opacity-20" />
 
       {/* WebGL Component */}
       <div className="absolute inset-0">
