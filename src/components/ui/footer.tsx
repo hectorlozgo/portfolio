@@ -3,12 +3,28 @@ import Socials from './socials'
 
 const Footer = () => {
   return (
-    <footer className="bg-secondary py-8 border-t border-slate-800">
-      <div className="container-custom flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-text-muted text-sm flex items-center gap-1">
-          &copy; hectorlozgo.dev {new Date().getFullYear()}
-        </p>
-        <Socials />
+    <footer className="relative z-10 border-t border-white/5 bg-primary/20 backdrop-blur-xl">
+      {/* Gradient Line */}
+      <div className="absolute top-0 left-0 w-full h-[1px] bg-linear-to-r from-transparent via-cyan-500/50 to-transparent"></div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex flex-col items-center md:items-start gap-2">
+            <h3 className="text-lg font-bold bg-clip-text text-transparent bg-linear-to-r from-white to-white/70">
+              hectorlozgo<span className="text-cyan-400">.dev</span>
+            </h3>
+            <p className="text-text-muted text-sm">
+              Construyendo experiencias digitales excepcionales.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-center md:items-end gap-4">
+            <Socials />
+            <p className="text-text-muted/60 text-xs font-medium">
+              &copy; {new Date().getFullYear()} Todos los derechos reservados.
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
   )

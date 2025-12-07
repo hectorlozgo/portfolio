@@ -67,7 +67,7 @@ const Navbar = () => {
             : 'bg-transparent py-6'
         }`}
       >
-        <div className="container-custom flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
           <Tooltip>
             <TooltipTrigger>
               <a
@@ -86,7 +86,7 @@ const Navbar = () => {
           </Tooltip>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -105,7 +105,7 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-8">
+          <div className="lg:hidden flex items-center gap-8">
             <ThemeToggle />
 
             <button
@@ -119,7 +119,7 @@ const Navbar = () => {
 
         {/* Mobile Menu Overlay */}
         {isOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-secondary border-t border-slate-800 shadow-xl">
+          <div className="lg:hidden absolute top-full left-0 w-full bg-secondary border-t border-slate-800 shadow-xl">
             <div className="flex flex-col p-4 space-y-4">
               {navLinks.map((link) => (
                 <a

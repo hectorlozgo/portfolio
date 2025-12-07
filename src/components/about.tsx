@@ -3,10 +3,10 @@ import { Briefcase, Download, Map } from '@/icons'
 
 export default function About() {
   return (
-    <section id="about" className="section-padding bg-primary min-h-screen">
+    <section id="about" className="py-12 md:py-20 bg-primary min-h-screen">
       <div className="relative z-10">
-        <div className="container-custom">
-          <h2 className="section-title">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-12">
             Sobre <span className="text-accent">Mí</span>
           </h2>
 
@@ -22,7 +22,7 @@ export default function About() {
                 <a
                   href="cv.pdf"
                   download={'hector-lozgo-cv.pdf'}
-                  className="btn-primary"
+                  className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
                 >
                   Descargar CV{' '}
                   <Download className="animate-bounce duration-300" />

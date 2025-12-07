@@ -7,17 +7,17 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen w-auto flex items-center pt-20 relative overflow-hidden"
+      className="min-h-screen w-full flex items-center pt-20 relative overflow-hidden"
     >
       {/* Background Elements */}
       <div className="absolute top-20 right-0 w-96 h-96 bg-accent/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
       <div className="absolute bottom-20 left-0 w-72 h-72 bg-blue-600/20 rounded-full blur-3xl -z-10"></div>
 
-      <div className="container-custom grid md:grid-cols-2 gap-12 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
         <div className="space-y-6 animate-fade-in-up">
-          <h1 className="text-5xl md:text-6xl font-bold leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
             Hector Lozano <br />
-            <span className="text-transparent lg:text-4xl bg-clip-text bg-linear-to-r from-cyan-400 to-blue-600">
+            <span className="text-transparent text-3xl sm:text-4xl bg-clip-text bg-linear-to-r from-cyan-400 to-blue-600">
               Desarrollador Full Stack
             </span>
           </h1>
@@ -43,10 +43,16 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-wrap gap-4 pt-4">
-            <Link href="#projects" className="btn-primary">
+            <Link
+              href="#projects"
+              className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
+            >
               Ver Proyectos
             </Link>
-            <Link href="#contact" className="btn-secondary">
+            <Link
+              href="#contact"
+              className="inline-flex items-center px-6 py-3 border border-slate-600 text-base font-medium rounded-full text-text-muted bg-transparent transition-all duration-300 hover:bg-secondary hover:text-text-main"
+            >
               Contactar
             </Link>
           </div>
