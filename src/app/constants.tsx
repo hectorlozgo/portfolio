@@ -23,3 +23,18 @@ export const SOCIALS_ITEMS = [
     aria: 'Enviar email'
   }
 ]
+
+export const TIMELINE = [
+  {
+    year: '2025',
+    text: 'Bootcamp de Desarrollo Full Stack Web, tecnologías.'
+  },
+  {
+    year: '2023',
+    text: 'Seguí mi camino autodidacta, aprendiendo sobre buenas prácticas y otros lenguajes como Python.'
+  },
+  {
+    year: '2022',
+    text: 'Bootcamp Aprende a programar desde cero Full Stack.'
+  }
+]
