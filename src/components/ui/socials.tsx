@@ -1,56 +1,27 @@
-import { Github, Linkedin, Mail } from '@/icons'
+import { SOCIALS_ITEMS } from '@/app/constants'
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
 
 export default function Socials() {
   return (
     <div className="flex gap-6 justify-end">
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <a
-            href="https://github.com/hectorlozgo"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Enlace a Github"
-            className="text-text-muted hover:text-accent transition-colors"
-          >
-            <Github />
-          </a>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Github</p>
-        </TooltipContent>
-      </Tooltip>
-
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <a
-            href="https://www.linkedin.com/in/hectorlozgo/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Enlace a Linkedin"
-            className="text-text-muted hover:text-accent transition-colors"
-          >
-            <Linkedin />
-          </a>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Linkedin</p>
-        </TooltipContent>
-      </Tooltip>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <a
-            href="mailto:hectorlozgo@gmail.com"
-            className="text-text-muted hover:text-accent transition-colors"
-            aria-label="Enviar email"
-          >
-            <Mail />
-          </a>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Enviar email</p>
-        </TooltipContent>
-      </Tooltip>
+      {SOCIALS_ITEMS.map((item) => (
+        <Tooltip key={item.name}>
+          <TooltipTrigger asChild>
+            <div className="relative group p-2.5 rounded-full backdrop-blur-sm border border-none hover:border-accent/50 transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-accent/20">
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.aria}
+                className="text-text-muted hover:text-accent transition-colors"
+              >
+                {item.icon}
+              </a>
+            </div>
+          </TooltipTrigger>
+          <TooltipContent>{item.label}</TooltipContent>
+        </Tooltip>
+      ))}
     </div>
   )
 }

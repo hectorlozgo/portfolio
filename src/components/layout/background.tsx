@@ -17,13 +17,13 @@ export default function Background() {
       <div className="absolute inset-0 bg-linear-to-b from-(--bg-gradient-from) to-(--bg-gradient-to) opacity-20" />
 
       {/* WebGL Component */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 blur-lg">
         <LightPillar
           key={resolvedTheme}
           topColor={topColor}
           bottomColor={bottomColor}
           intensity={1.0}
-          rotationSpeed={0.5}
+          rotationSpeed={1.0}
           glowAmount={0.002}
           pillarWidth={3.0}
           pillarHeight={0.4}

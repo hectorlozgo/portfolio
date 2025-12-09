@@ -20,15 +20,15 @@ export const Moon = (props: IconWithoutName) => (
 )
 
 export const Linkedin = (props: IconWithoutName) => (
-  <Icon icon="line-md:linkedin" width={20} {...props} />
+  <Icon icon="line-md:linkedin" width={24} {...props} />
 )
 
 export const Github = (props: IconWithoutName) => (
-  <Icon icon="line-md:github" width={20} {...props} />
+  <Icon icon="line-md:github" width={24} {...props} />
 )
 
 export const Mail = (props: IconWithoutName) => (
-  <Icon icon="line-md:email" width={20} {...props} />
+  <Icon icon="line-md:email" width={24} {...props} />
 )
 
 export const Close = (props: IconWithoutName) => (
