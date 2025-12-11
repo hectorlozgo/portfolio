@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail } from '@/icons'
+import { SkillsKey } from '@/types/types'
 
 export const SOCIALS_ITEMS = [
   {
@@ -37,4 +38,27 @@ export const TIMELINE = [
     year: '2022',
     text: 'Bootcamp Aprende a programar desde cero Full Stack.'
   }
+]
+
+export const SKILLS_ITEMS: SkillsKey[] = [
+  'JavaScript',
+  'TypeScript',
+  'React',
+  'TailwindCSS',
+  'Next.js',
+  'Node.js',
+  'Express',
+  'MongoDB',
+  'PostgreSQL'
+]
+export const SKILLS_TOOLS: SkillsKey[] = [
+  'Git',
+  'Github',
+  'VS Code',
+  'Postman',
+  'Sentry',
+  'Vercel',
+  'RabbitMQ',
+  'Docker',
+  'Commitlint'
 ]

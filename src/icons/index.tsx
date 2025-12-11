@@ -24,7 +24,7 @@ export const Linkedin = (props: IconWithoutName) => (
 )
 
 export const Github = (props: IconWithoutName) => (
-  <Icon icon="line-md:github" width={24} {...props} />
+  <Icon icon="bi:github" width={24} {...props} />
 )
 
 export const Mail = (props: IconWithoutName) => (

@@ -35,10 +35,10 @@ export default function Hero() {
         </div>
 
         <div className="space-y-6 animate-fade-in-up">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+          <h1 className="text-4xl sm:text-4xl md:text-5xl font-bold leading-tight">
             Hector Lozano <br />
             <span className="text-transparent text-3xl sm:text-4xl bg-clip-text bg-linear-to-r from-cyan-400 to-blue-600">
-              Desarrollador Full Stack
+              Desarrollador Web Full Stack
             </span>
           </h1>
           <p className="text-xl max-w-lg">
