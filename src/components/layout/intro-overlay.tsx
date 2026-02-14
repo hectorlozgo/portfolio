@@ -69,18 +69,14 @@ export default function IntroOverlay() {
             transition={{ delay: 0.2, duration: 0.8 }}
             className="text-center space-y-4 p-4"
           >
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-              Hector Lozano
-            </h1>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Hector Lozano</h1>
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 0.5, duration: 0.6 }}
               className="h-1 w-20 bg-cyan-500 mx-auto rounded-full"
             />
-            <p className="text-lg md:text-xl text-slate-400 font-mono">
-              Full Stack Developer
-            </p>
+            <p className="text-lg md:text-xl text-slate-400 font-mono">Full Stack Developer</p>
             <DownloadResume />
           </motion.div>
 
@@ -89,9 +85,7 @@ export default function IntroOverlay() {
             transition={{ duration: 2, repeat: Infinity }}
             className="absolute bottom-10 text-slate-500"
           >
-            <p className="text-sm uppercase tracking-widest">
-              Scroll para entrar
-            </p>
+            <p className="text-sm uppercase tracking-widest">Scroll para entrar</p>
           </motion.div>
 
           <motion.div

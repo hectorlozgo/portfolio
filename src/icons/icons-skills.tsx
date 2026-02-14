@@ -10,24 +10,14 @@ export const JavaScriptIcon = (props: IconWithoutName) => (
 export const TypeScriptIcon = (props: IconWithoutName) => (
   <Icon icon="devicon:typescript" {...props} />
 )
-export const ReactIcon = (props: IconWithoutName) => (
-  <Icon icon="logos:react" {...props} />
-)
-export const NextIcon = (props: IconWithoutName) => (
-  <Icon icon="devicon:nextjs" {...props} />
-)
+export const ReactIcon = (props: IconWithoutName) => <Icon icon="logos:react" {...props} />
+export const NextIcon = (props: IconWithoutName) => <Icon icon="devicon:nextjs" {...props} />
 export const TailwindCSSIcon = (props: IconWithoutName) => (
   <Icon icon="logos:tailwindcss-icon" {...props} />
 )
-export const NodeIcon = (props: IconWithoutName) => (
-  <Icon icon="logos:nodejs-icon" {...props} />
-)
-export const ExpressIcon = (props: IconWithoutName) => (
-  <Icon icon="devicon:express" {...props} />
-)
-export const MongoIcon = (props: IconWithoutName) => (
-  <Icon icon="devicon:mongodb" {...props} />
-)
+export const NodeIcon = (props: IconWithoutName) => <Icon icon="logos:nodejs-icon" {...props} />
+export const ExpressIcon = (props: IconWithoutName) => <Icon icon="devicon:express" {...props} />
+export const MongoIcon = (props: IconWithoutName) => <Icon icon="devicon:mongodb" {...props} />
 export const PostgreSQLIcon = (props: IconWithoutName) => (
   <Icon icon="devicon:postgresql" {...props} />
 )
@@ -48,33 +38,17 @@ export const PostgreSQLIcon = (props: IconWithoutName) => (
 // )
 
 // Tools
-export const GitIcon = (props: IconWithoutName) => (
-  <Icon icon="devicon:git" {...props} />
-)
-export const GithubIcon = (props: IconWithoutName) => (
-  <Icon icon="bi:github" {...props} />
-)
-export const PostmanIcon = (props: IconWithoutName) => (
-  <Icon icon="devicon:postman" {...props} />
-)
-export const DockerIcon = (props: IconWithoutName) => (
-  <Icon icon="devicon:docker" {...props} />
-)
-export const VSCodeIcon = (props: IconWithoutName) => (
-  <Icon icon="devicon:vscode" {...props} />
-)
-export const SentryIcon = (props: IconWithoutName) => (
-  <Icon icon="skill-icons:sentry" {...props} />
-)
+export const GitIcon = (props: IconWithoutName) => <Icon icon="devicon:git" {...props} />
+export const GithubIcon = (props: IconWithoutName) => <Icon icon="bi:github" {...props} />
+export const PostmanIcon = (props: IconWithoutName) => <Icon icon="devicon:postman" {...props} />
+export const DockerIcon = (props: IconWithoutName) => <Icon icon="devicon:docker" {...props} />
+export const VSCodeIcon = (props: IconWithoutName) => <Icon icon="devicon:vscode" {...props} />
+export const SentryIcon = (props: IconWithoutName) => <Icon icon="skill-icons:sentry" {...props} />
 export const CommitlintIcon = (props: IconWithoutName) => (
   <Icon icon="material-icon-theme:commitlint" {...props} />
 )
-export const VercelIcon = (props: IconWithoutName) => (
-  <Icon icon="simple-icons:vercel" {...props} />
-)
-export const RabbitMQIcon = (props: IconWithoutName) => (
-  <Icon icon="devicon:rabbitmq" {...props} />
-)
+export const VercelIcon = (props: IconWithoutName) => <Icon icon="simple-icons:vercel" {...props} />
+export const RabbitMQIcon = (props: IconWithoutName) => <Icon icon="devicon:rabbitmq" {...props} />
 
 export const iconsMap = {
   JavaScript: JavaScriptIcon,

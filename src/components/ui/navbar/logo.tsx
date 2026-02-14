@@ -1,10 +1,6 @@
 import Link from 'next/link'
 import { Code } from '@/icons'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger
-} from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export const Logo = () => {
   return (

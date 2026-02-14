@@ -25,9 +25,7 @@ export default function Header() {
     <header>
       <div
         className={`fixed w-full z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-primary/30 backdrop-blur-md shadow-lg py-4'
-            : 'bg-transparent py-6'
+          scrolled ? 'bg-primary/30 backdrop-blur-md shadow-lg py-4' : 'bg-transparent py-6'
         }`}
       >
         <Navbar />

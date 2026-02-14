@@ -45,8 +45,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
   // Check WebGL support
   useEffect(() => {
     const canvas = document.createElement('canvas')
-    const gl =
-      canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
 
     /* eslint-disable */
     if (!gl) {
@@ -282,12 +281,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
     const frameTime = 1000 / targetFPS
 
     const animate = (currentTime: number) => {
-      if (
-        !materialRef.current ||
-        !rendererRef.current ||
-        !sceneRef.current ||
-        !cameraRef.current
-      )
+      if (!materialRef.current || !rendererRef.current || !sceneRef.current || !cameraRef.current)
         return
 
       const deltaTime = currentTime - lastTime
@@ -311,12 +305,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
       }
 
       resizeTimeout = window.setTimeout(() => {
-        if (
-          !rendererRef.current ||
-          !materialRef.current ||
-          !containerRef.current
-        )
-          return
+        if (!rendererRef.current || !materialRef.current || !containerRef.current) return
         const newWidth = containerRef.current.clientWidth
         const newHeight = containerRef.current.clientHeight
         rendererRef.current.setSize(newWidth, newHeight)

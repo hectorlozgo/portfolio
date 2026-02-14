@@ -20,15 +20,14 @@ export default function About() {
                 Desarrollador apasionado por crear soluciones digitales
               </h3>
               <p className="text-md max-w-xl leading-relaxed">
-                Experiencia en desarrollo web, me he enfocado en crear
-                aplicaciones modernas y escalables. Mi enfoque combina la
-                excelencia técnica con un diseño centrado en el usuario.
+                Experiencia en desarrollo web, me he enfocado en crear aplicaciones modernas y
+                escalables. Mi enfoque combina la excelencia técnica con un diseño centrado en el
+                usuario.
               </p>
               <p className="text-md max-w-xl leading-relaxed">
-                Me encanta enfrentar nuevos desafíos y mantenerme actualizado
-                con las últimas tecnologías del ecosistema tecnológico. Cuando
-                no estoy programando, probablemente me encuentres aprendiendo
-                sobre arquitectura de software o refactorizando código.
+                Me encanta enfrentar nuevos desafíos y mantenerme actualizado con las últimas
+                tecnologías del ecosistema tecnológico. Cuando no estoy programando, probablemente
+                me encuentres aprendiendo sobre arquitectura de software o refactorizando código.
               </p>
 
               {/* Iconos */}

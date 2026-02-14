@@ -42,23 +42,21 @@ export default function Hero() {
             </span>
           </h1>
           <p className="text-xl max-w-lg">
-            Transformo ideas en experiencias digitales excepcionales. Creación
-            de aplicaciones web modernas, escalables y de alto rendimiento.
-            Apasionado por la optimización y la mejora continua.
+            Transformo ideas en experiencias digitales excepcionales. Creación de aplicaciones web
+            modernas, escalables y de alto rendimiento. Apasionado por la optimización y la mejora
+            continua.
           </p>
 
           {/* Tech Stack Pills */}
           <div className="flex flex-wrap gap-3 font-mono">
-            {['React', 'Node.js', 'TypeScript', 'Next.js', 'Tailwind'].map(
-              (tech) => (
-                <span
-                  key={tech}
-                  className="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700/50 text-slate-300 text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition-all duration-300"
-                >
-                  {tech}
-                </span>
-              )
-            )}
+            {['React', 'Node.js', 'TypeScript', 'Next.js', 'Tailwind'].map((tech) => (
+              <span
+                key={tech}
+                className="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700/50 text-slate-300 text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition-all duration-300"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
 
           <div className="flex flex-wrap gap-4 pt-4">

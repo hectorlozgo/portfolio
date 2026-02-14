@@ -11,7 +11,12 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Hector Lozano - Full Stack Developer',
   description:
-    'Portfolio de Hector Lozano, desarrollador full stack con experiencia en crear webs haciendo uso de TypeScript, React, Next, Node, entre otras tecnologías.'
+    'Portfolio de Hector Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.',
+  openGraph: {
+    title: 'Portfolio de Hector Lozano',
+    description:
+      'Portfolio de Hector Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.'
+  }
 }
 
 export default function RootLayout({
@@ -22,9 +27,7 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <TooltipProvider delayDuration={200}>
-        <body
-          className={`font-sans ${montserrat.variable} ${lusitana.variable} antialiased`}
-        >
+        <body className={`font-sans ${montserrat.variable} ${lusitana.variable} antialiased`}>
           <IntroOverlay />
           <ThemeProvider>
             <Background />

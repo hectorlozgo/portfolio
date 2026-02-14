@@ -8,12 +8,7 @@ interface MobileMenuProps {
   activeSection: string
 }
 
-export const MobileMenu = ({
-  isOpen,
-  setIsOpen,
-  navLinks,
-  activeSection
-}: MobileMenuProps) => {
+export const MobileMenu = ({ isOpen, setIsOpen, navLinks, activeSection }: MobileMenuProps) => {
   if (!isOpen) return null
 
   return (

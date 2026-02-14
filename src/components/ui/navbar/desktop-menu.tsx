@@ -15,9 +15,7 @@ export const DesktopMenu = ({ navLinks, activeSection }: DesktopMenuProps) => {
           key={link.name}
           href={link.href}
           className={`font-medium transition-colors ${
-            activeSection === link.id
-              ? 'text-cyan-400'
-              : 'text-text-main hover:text-accent-hover'
+            activeSection === link.id ? 'text-cyan-400' : 'text-text-main hover:text-accent-hover'
           }`}
         >
           {link.name}

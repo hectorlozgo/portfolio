@@ -6,19 +6,9 @@ const Configuration: UserConfig = {
     'type-enum': [
       2,
       'always',
-      [
-        'feat',
-        'fix',
-        'chore',
-        'docs',
-        'refactor',
-        'style',
-        'test',
-        'ci',
-        'revert'
-      ]
+      ['feat', 'fix', 'chore', 'docs', 'refactor', 'style', 'test', 'ci', 'revert']
     ],
-    'header-max-length': [1, 'always', 72],
+    'header-max-length': [1, 'always', 90],
     'subject-case': [0]
   }
 }
