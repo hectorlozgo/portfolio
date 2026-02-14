@@ -87,7 +87,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
     }
 
     renderer.setSize(width, height)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1))
     container.appendChild(renderer.domElement)
     rendererRef.current = renderer
 
@@ -122,7 +122,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
       varying vec2 vUv;
 
       const float PI = 3.141592653589793;
-      const float EPSILON = 0.001;
+      const float EPSILON = 0.01;
       const float E = 2.71828182845904523536;
       const float HALF = 0.5;
 
@@ -145,7 +145,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
         float amplitude = 1.0;
         vec3 deformed = pos;
         
-        for(float i = 0.0; i < 4.0; i++) {
+        for(float i = 0.0; i < 3.0; i++) {
           deformed.xz *= rot(0.4);
           float phase = timeOffset * i * 2.0;
           vec3 oscillation = cos(deformed.zxy * frequency - phase);
@@ -188,7 +188,7 @@ const LightPillar: React.FC<LightPillarProps> = ({
 
         vec3 color = vec3(0.0);
         
-        for(float i = 0.0; i < 100.0; i++) {
+        for(float i = 0.0; i < 60.0; i++) {
           vec3 pos = origin + direction * depth;
           pos.xz *= rotX;
 
