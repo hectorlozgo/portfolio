@@ -16,16 +16,16 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
         <div className="relative flex justify-center md:block">
-          <div className="relative w-30 h-30 md:w-60 md:h-60 bg-linear-to-tr from-cyan-500 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-500">
+          <div className="relative w-30 h-30 md:w-58 md:h-58 bg-linear-to-tr from-cyan-500 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-500">
             <Link href={'#about'}>
-              <Avatar className="h-28 w-28 md:h-56 md:w-56">
-                <AvatarImage src="avatar.webp" alt="Avatar" loading="lazy" />
+              <Avatar className="h-30 w-30 md:h-56 md:w-56">
+                <AvatarImage src="/images/avatar.webp" alt="Avatar" loading="lazy" />
                 <AvatarFallback>Avatar</AvatarFallback>
               </Avatar>
             </Link>
           </div>
 
-          <div className="md:block flex justify-center w-full">
+          <div className="flex justify-center w-full md:block">
             <DownloadResume />
           </div>
         </div>

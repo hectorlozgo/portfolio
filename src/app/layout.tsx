@@ -15,7 +15,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Portfolio de Héctor Lozano',
     description:
-      'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.'
+      'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.',
+    url: 'https://hectorlozgo.vercel.app',
+    siteName: 'hectorlozgo.vercel.app',
+    images: [
+      {
+        url: 'https://hectorlozgo.vercel.app/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Héctor Lozano Portfolio'
+      }
+    ],
+    locale: 'es_ES',
+    type: 'website'
   }
 }
 
