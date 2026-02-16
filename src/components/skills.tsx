@@ -1,8 +1,8 @@
 'use client'
 
-import { iconsMap } from '@/icons/icons-skills'
 import Marquee from 'react-fast-marquee'
-import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip'
+import { iconsMap } from '@/icons/icons-skills'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { SkillsKey } from '@/types/types'
 
 interface Props extends React.HTMLAttributes<HTMLDivElement> {
@@ -45,7 +45,9 @@ export default function Skill({ title, titleSpan, skills }: Props) {
                         className="w-12 h-12 text-muted-foreground/50 group-hover:text-primary transition-all duration-300 group-hover:scale-120"
                       />
                     </TooltipTrigger>
-                    <TooltipContent>{skill}</TooltipContent>
+                    <TooltipContent side="bottom" sideOffset={4}>
+                      {skill}
+                    </TooltipContent>
                   </Tooltip>
                 </div>
               )

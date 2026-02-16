@@ -1,5 +1,5 @@
 'use client'
-import Socials from './socials'
+import Socials from '@/components/ui/socials'
 
 const Footer = () => {
   return (
@@ -13,15 +13,13 @@ const Footer = () => {
             <h3 className="text-lg font-bold bg-clip-text text-transparent bg-linear-to-r from-white to-white/70">
               hectorlozgo<span className="text-cyan-400">.dev</span>
             </h3>
-            <p className="text-text-muted text-sm">
-              Construyendo experiencias digitales excepcionales.
-            </p>
+            <p className="text-text-muted text-sm">Si se puede imaginar, se puede construir.</p>
           </div>
 
           <div className="flex flex-col items-center md:items-end gap-4">
             <Socials />
             <p className="text-text-muted/60 text-xs font-medium">
-              &copy; {new Date().getFullYear()} Todos los derechos reservados.
+              &copy; {new Date().getFullYear()} Héctor Lozano. Todos los derechos reservados.
             </p>
           </div>
         </div>

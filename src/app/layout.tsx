@@ -9,13 +9,13 @@ import Footer from '@/components/ui/footer'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Hector Lozano - Full Stack Developer',
+  title: 'Héctor Lozano - Full Stack Developer',
   description:
-    'Portfolio de Hector Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.',
+    'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.',
   openGraph: {
-    title: 'Portfolio de Hector Lozano',
+    title: 'Portfolio de Héctor Lozano',
     description:
-      'Portfolio de Hector Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.'
+      'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.'
   }
 }
 

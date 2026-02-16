@@ -1,9 +1,8 @@
 'use client'
 import Link from 'next/link'
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar'
-import { Badge } from './ui/badge'
-import Socials from './ui/socials'
-import DownloadResume from './ui/download-resume'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import Socials from '@/components/ui/socials'
+import DownloadResume from '@/components/ui/download-resume'
 
 export default function Hero() {
   return (
@@ -24,9 +23,6 @@ export default function Hero() {
                 <AvatarFallback>Avatar</AvatarFallback>
               </Avatar>
             </Link>
-
-            {/* Badge */}
-            <Badge className="absolute bottom-2 right-4 md:bottom-4 md:right-10 bg-emerald-500 h-3 md:h-4.5 aspect-square rounded-full p-0 border border-white/20" />
           </div>
 
           <div className="md:block flex justify-center w-full">
@@ -36,7 +32,7 @@ export default function Hero() {
 
         <div className="space-y-6 animate-fade-in-up">
           <h1 className="text-4xl sm:text-4xl md:text-5xl font-bold leading-tight">
-            Hector Lozano <br />
+            Héctor Lozano <br />
             <span className="text-transparent text-3xl sm:text-4xl bg-clip-text bg-linear-to-r from-cyan-400 to-blue-600">
               Desarrollador Web Full Stack
             </span>
@@ -59,7 +55,7 @@ export default function Hero() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-4 pt-4">
+          {/* <div className="flex flex-wrap gap-4 pt-4">
             <Link
               href="#projects"
               className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
@@ -72,7 +68,7 @@ export default function Hero() {
             >
               Contactar
             </Link>
-          </div>
+          </div> */}
           <div className="flex items-center pt-8">
             <Socials />
           </div>

@@ -1,8 +1,8 @@
 'use client'
 
 import { Briefcase, Map } from '@/icons'
-import Timeline from './ui/timeline'
-import Skills from './skills'
+import Timeline from '@/components/ui/timeline'
+import Skills from '@/components/skills'
 import { SKILLS_ITEMS, SKILLS_TOOLS } from '@/app/constants'
 
 export default function About() {

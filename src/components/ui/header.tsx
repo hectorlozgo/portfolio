@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Navbar from './navbar'
+import Navbar from '@/components/ui/navbar'
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)

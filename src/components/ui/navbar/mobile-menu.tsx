@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Socials from '../socials'
+import Socials from '@/components/ui/socials'
 
 interface MobileMenuProps {
   isOpen: boolean

@@ -16,7 +16,7 @@ export const Logo = () => {
           </h1>
         </Link>
       </TooltipTrigger>
-      <TooltipContent>
+      <TooltipContent side="right">
         <p>Inicio</p>
       </TooltipContent>
     </Tooltip>

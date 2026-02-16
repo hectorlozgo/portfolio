@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
-import Socials from '../socials'
+import Socials from '@/components/ui/socials'
 
 interface DesktopMenuProps {
   navLinks: { name: string; href: string; id: string }[]

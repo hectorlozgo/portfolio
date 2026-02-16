@@ -1,5 +1,5 @@
 import { SOCIALS_ITEMS } from '@/app/constants'
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export default function Socials() {
   return (
@@ -19,7 +19,7 @@ export default function Socials() {
               </a>
             </div>
           </TooltipTrigger>
-          <TooltipContent>{item.label}</TooltipContent>
+          <TooltipContent side="top">{item.label}</TooltipContent>
         </Tooltip>
       ))}
     </div>

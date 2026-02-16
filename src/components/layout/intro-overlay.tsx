@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import DownloadResume from '../ui/download-resume'
+import DownloadResume from '@/components/ui/download-resume'
 
 export default function IntroOverlay() {
   const [isVisible, setIsVisible] = useState(true)
@@ -69,7 +69,7 @@ export default function IntroOverlay() {
             transition={{ delay: 0.2, duration: 0.8 }}
             className="text-center space-y-4 p-4"
           >
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Hector Lozano</h1>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Héctor Lozano</h1>
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
@@ -97,7 +97,7 @@ export default function IntroOverlay() {
               repeat: Infinity,
               ease: 'easeInOut'
             }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[100px] -z-10"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-125 bg-cyan-500/20 rounded-full blur-[100px] -z-10"
           />
         </motion.div>
       )}

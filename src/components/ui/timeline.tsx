@@ -1,5 +1,5 @@
 import { TIMELINE } from '@/app/constants'
-import { Badge } from './badge'
+import { Badge } from '@/components/ui/badge'
 
 export default function Timeline() {
   return (
@@ -7,7 +7,7 @@ export default function Timeline() {
       {TIMELINE.map((item, index) => (
         <div key={index} className="relative max-w-lg">
           {/* Punto */}
-          <Badge className="w-4 h-4 rounded-full bg-accent absolute -left-[34px] top-4.5" />
+          <Badge className="w-4 h-4 rounded-full bg-accent absolute -left-8.5 top-4.5" />
 
           <h4 className="text-lg text-accent font-extrabold pt-2.5">{item.year}</h4>
           <p className="text-md max-w-lg leading-relaxed">{item.text}</p>

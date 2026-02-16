@@ -54,7 +54,7 @@ export function ThemeToggle() {
           </div>
         </button>
       </TooltipTrigger>
-      <TooltipContent>
+      <TooltipContent side="bottom">
         <p>{isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}</p>
       </TooltipContent>
     </Tooltip>
