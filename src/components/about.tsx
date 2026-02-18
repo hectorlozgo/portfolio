@@ -16,7 +16,7 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div className="space-y-10">
-              <h3 className="text-lg font-bold">
+              <h3 className="pt-16 text-lg font-bold">
                 Desarrollador apasionado por crear soluciones digitales
               </h3>
               <p className="text-md max-w-xl leading-relaxed">

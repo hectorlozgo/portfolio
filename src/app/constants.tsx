@@ -27,6 +27,10 @@ export const SOCIALS_ITEMS = [
 
 export const TIMELINE = [
   {
+    year: new Date().getFullYear().toString(),
+    text: 'Actualmente trabajando en proyectos personales y colaborativos. Aprendiendo nuevas tecnologías.'
+  },
+  {
     year: '2025',
     text: 'Bootcamp de Desarrollo Full Stack Web, tecnologías.'
   },
