@@ -7,12 +7,26 @@ import { SKILLS_ITEMS, SKILLS_TOOLS } from '@/app/constants'
 
 export default function About() {
   return (
-    <section id="about" className="py-12 md:py-20 min-h-screen">
+    <section id="about" className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden">
       <div className="relative z-10 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl pb-4 sm:text-3xl md:text-4xl font-bold text-center mb-8">
+          <div className="text-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading mb-3 md:mb-4">
+              Sobre{' '}
+              <span className="relative inline-block">
+                <span className="bg-linear-to-r from-accent via-accent-hover to-accent bg-clip-text text-transparent animate-pulse">
+                  Mí
+                </span>
+                <span className="absolute -bottom-2 left-0 w-full h-1 bg-linear-to-r from-transparent via-accent to-transparent rounded-full animate-scale-x" />
+              </span>
+            </h2>
+            <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4 opacity-90">
+              No todo es código, son experiencias digitales que resuelven problemas reales.
+            </p>
+          </div>
+          {/* <h2 className="text-2xl pb-4 sm:text-3xl md:text-4xl font-bold text-center mb-8">
             Sobre <span className="text-accent">Mí</span>
-          </h2>
+          </h2> */}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div className="space-y-10">

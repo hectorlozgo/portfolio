@@ -90,6 +90,7 @@ export const FormContact = ({
 
       <button
         type="submit"
+        aria-label="Enviar formulario"
         disabled={isSubmitting || isFormIncomplete}
         className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed"
       >

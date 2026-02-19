@@ -24,7 +24,7 @@ export default function Projects() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Title with animated gradient */}
           <div className="text-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading mb-3 md:mb-4">
               Mis{' '}
               <span className="relative inline-block">
                 <span className="bg-linear-to-r from-accent via-accent-hover to-accent bg-clip-text text-transparent animate-pulse">
@@ -33,8 +33,8 @@ export default function Projects() {
                 <span className="absolute -bottom-2 left-0 w-full h-1 bg-linear-to-r from-transparent via-accent to-transparent rounded-full animate-scale-x" />
               </span>
             </h2>
-            <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-2xl mx-auto mt-4 opacity-90">
-              Explora mi colección de proyectos donde transformo ideas en experiencias digitales
+            <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4 opacity-90">
+              Explora algunos de mis proyectos donde transformo ideas en experiencias digitales.
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export default function Projects() {
                     {/* Image Container */}
                     <div className="relative h-52 sm:h-56 md:h-60 lg:h-64 overflow-hidden rounded-t-2xl bg-secondary/50">
                       {/* Dark Gradient Overlay */}
-                      <div className="absolute inset-0 z-10 bg-linear-to-t from-secondary via-secondary/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500" />
+                      <div className="absolute inset-0 z-10 bg-linear-to-t from-secondary via-secondary/50 to-transparent opacity-10 group-hover:opacity-20 transition-opacity duration-500" />
 
                       {/* Animated Border on Hover */}
                       <div className="absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
