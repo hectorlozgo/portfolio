@@ -55,7 +55,7 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* <div className="flex flex-wrap gap-4 pt-4">
+          <div className="flex flex-wrap gap-4 pt-4">
             <Link
               href="#projects"
               className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
@@ -68,7 +68,7 @@ export default function Hero() {
             >
               Contactar
             </Link>
-          </div> */}
+          </div>
           <div className="flex items-center pt-8">
             <Socials />
           </div>

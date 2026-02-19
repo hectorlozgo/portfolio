@@ -2,7 +2,7 @@
 import { ChangeEvent, SubmitEvent, useState } from 'react'
 import { ContactFormData, contactSchema, contactInitialData } from '@/schemas/contact'
 import { formatZodErrors } from '@/lib/utils'
-import { FormContact } from './ui/form'
+import { FormContact } from '../ui/form'
 
 export default function Contact() {
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({})

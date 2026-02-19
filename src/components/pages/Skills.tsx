@@ -17,7 +17,7 @@ export default function Skill({ title, titleSpan, skills }: Props) {
     <section id="skills" className="py-2 md:py-4 max-w-7xl">
       <div className="relative z-10 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-md pb-2 sm:text-2xl md:text-3xl font-bold text-center mb-2">
+          <h3 className="text-md text-2xl pb-2 sm:text-2xl md:text-3xl font-bold text-center mb-2">
             {title} <span className="text-accent">{titleSpan}</span>
           </h3>
 
@@ -27,7 +27,7 @@ export default function Skill({ title, titleSpan, skills }: Props) {
             gradientColor="var(--background)"
             autoFill
             pauseOnHover
-            className="bg-blue-200/10 p-2 items-center"
+            className="bg-blue-200/10 p-1 items-center"
           >
             {skills.map((skill: SkillsKey, index) => {
               const Icon = iconsMap[skill]

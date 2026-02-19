@@ -40,3 +40,15 @@ export const Map = (props: IconWithoutName) => (
 export const Download = (props: IconWithoutName) => (
   <Icon icon="line-md:download-twotone" width={24} {...props} />
 )
+
+export const ExternalLink = (props: IconWithoutName) => (
+  <Icon icon="lucide:external-link" width={20} {...props} />
+)
+
+export const ArrowLeft = (props: IconWithoutName) => (
+  <Icon icon="lucide:chevron-left" width={24} {...props} />
+)
+
+export const ArrowRight = (props: IconWithoutName) => (
+  <Icon icon="lucide:chevron-right" width={24} {...props} />
+)

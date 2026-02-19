@@ -66,3 +66,42 @@ export const SKILLS_TOOLS: SkillsKey[] = [
   'Docker',
   'Commitlint'
 ]
+
+export const PROJECTS = [
+  {
+    title: 'Sergio Fuentes Trainer',
+    description:
+      'Website entrenador personal Sergio Fuentes, con información sobre servicios, testimonios y contacto.',
+    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771528130/sft_r5ktdf.png',
+    link: 'https://github.com/hectorlozgo',
+    demo: 'https://sergiofuentes-trainer.vercel.app',
+    technologies: ['Next.js', 'TypeScript', 'TailwindCSS', 'Sanity CMS']
+  },
+  {
+    title: 'Flowkan',
+    description:
+      'Aplicación de gestión de tareas con drag & drop, notificaciones en tiempo real, colaboración en equipo y generación de tareas con IA.',
+    image: 'https://picsum.photos/600/400?text=Flowkan',
+    link: 'https://github.com/hectorlozgo/flowkan',
+    demo: '',
+    technologies: ['API REST', 'React', 'Express', 'PostgreSQL', 'Docker', 'Sentry', 'RabbitMQ']
+  },
+  {
+    title: 'Nodepop',
+    description:
+      'SPA de tipo e-commerce para la venta de productos, con funcionalidades de búsqueda, filtrado, autenticación y gestión de usuarios.',
+    image: 'https://picsum.photos/600/400?text=Nodepop',
+    link: 'https://github.com/hectorlozgo',
+    demo: '',
+    technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux']
+  },
+  {
+    title: 'Boilerplate Full Stack',
+    description:
+      'Boilerplate para proyectos Full Stack, con configuración inicial de tecnologías y herramientas comunes.',
+    image: 'https://picsum.photos/600/400?text=Boilerplate+Full+Stack',
+    link: 'https://github.com/hectorlozgo',
+    demo: '',
+    technologies: ['Node.js', 'Express', 'React', 'TypeScript', 'Docker', 'Commitlint']
+  }
+]
