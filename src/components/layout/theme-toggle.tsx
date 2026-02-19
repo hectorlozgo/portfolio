@@ -4,7 +4,7 @@ import { clsx } from 'clsx'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from '@/icons'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false)
