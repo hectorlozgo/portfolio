@@ -38,7 +38,7 @@ export default function Projects() {
             </p>
           </div>
 
-          <div className="relative group">
+          <div className="relative group/swiper">
             <Swiper
               modules={[Autoplay, Pagination, EffectCoverflow]}
               spaceBetween={20}
@@ -85,24 +85,24 @@ export default function Projects() {
               {PROJECTS.map((project, index) => (
                 <SwiperSlide key={index} className="h-auto pb-4">
                   <div
-                    className="group relative overflow-hidden h-full flex flex-col rounded-2xl bg-secondary/40 backdrop-blur-md border border-accent/10 hover:border-accent/30 shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
+                    className="group/card relative overflow-hidden h-full mt-2 flex flex-col rounded-2xl bg-secondary/40 backdrop-blur-md border border-accent/10 hover:border-accent/30 shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
                     {/* Gradient Overlay Effect */}
-                    <div className="absolute inset-0 bg-linear-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" />
+                    <div className="absolute inset-0 bg-linear-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" />
 
                     {/* Shine Effect */}
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
-                      <div className="absolute top-0 -left-full w-1/2 h-full bg-linear-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover:animate-shine" />
+                    <div className="absolute inset-0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-700 pointer-events-none">
+                      <div className="absolute top-0 -left-full w-1/2 h-full bg-linear-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover/card:animate-shine" />
                     </div>
 
                     {/* Image Container */}
                     <div className="relative h-52 sm:h-56 md:h-60 lg:h-64 overflow-hidden rounded-t-2xl bg-secondary/50">
                       {/* Dark Gradient Overlay */}
-                      <div className="absolute inset-0 z-10 bg-linear-to-t from-secondary via-secondary/50 to-transparent opacity-10 group-hover:opacity-20 transition-opacity duration-500" />
+                      <div className="absolute inset-0 z-10 bg-linear-to-t from-secondary via-secondary/50 to-transparent opacity-10 group-hover/card:opacity-20 transition-opacity duration-500" />
 
                       {/* Animated Border on Hover */}
-                      <div className="absolute inset-0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      <div className="absolute inset-0 z-20 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500">
                         <div className="absolute inset-0 border-2 border-accent/30 rounded-t-2xl" />
                       </div>
 
@@ -110,7 +110,7 @@ export default function Projects() {
                         src={project.image}
                         alt={project.title}
                         fill
-                        className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-1"
+                        className="object-cover transition-all duration-700 group-hover/card:scale-110"
                         sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 40vw, 33vw"
                         priority={index < 3}
                       />
@@ -119,7 +119,7 @@ export default function Projects() {
                     {/* Content */}
                     <div className="flex-1 flex flex-col p-5 md:p-6 lg:p-7">
                       {/* Title */}
-                      <h3 className="text-xl sm:text-xl md:text-2xl font-bold text-text-main mb-3 line-clamp-1 group-hover:text-accent transition-colors duration-300">
+                      <h3 className="text-xl sm:text-xl md:text-2xl font-bold text-text-main mb-3 line-clamp-1 group-hover/card:text-accent transition-colors duration-300">
                         {project.title}
                       </h3>
 
@@ -189,7 +189,7 @@ export default function Projects() {
             {/* Custom Navigation Buttons */}
             <button
               onClick={() => swiperInstance?.slidePrev()}
-              className="hidden lg:flex absolute left-2 xl:left-0 top-1/2 -translate-y-1/2 xl:-translate-x-16 2xl:-translate-x-20 z-20 items-center justify-center w-11 h-11 xl:w-12 xl:h-12 rounded-full bg-linear-to-br from-accent to-accent-hover text-white border-2 border-accent shadow-lg shadow-accent/30 opacity-0 group-hover:opacity-100 transition-all duration-400 hover:scale-110 hover:shadow-xl hover:shadow-accent/50 hover:border-white group/btn"
+              className="hidden lg:flex absolute left-2 xl:left-0 top-1/2 -translate-y-1/2 xl:-translate-x-16 2xl:-translate-x-20 z-20 items-center justify-center w-11 h-11 xl:w-12 xl:h-12 rounded-full bg-linear-to-br from-accent to-accent-hover text-white border-2 border-accent shadow-lg shadow-accent/30 opacity-0 group-hover/swiper:opacity-100 transition-all duration-400 hover:scale-110 hover:shadow-xl hover:shadow-accent/50 hover:border-white group/btn"
               aria-label="Proyecto anterior"
             >
               <span className="group-hover/btn:-translate-x-0.5 transition-transform inline-block">
@@ -199,7 +199,7 @@ export default function Projects() {
 
             <button
               onClick={() => swiperInstance?.slideNext()}
-              className="hidden lg:flex absolute right-2 xl:right-0 top-1/2 -translate-y-1/2 xl:translate-x-16 2xl:translate-x-20 z-20 items-center justify-center w-11 h-11 xl:w-12 xl:h-12 rounded-full bg-linear-to-br from-accent to-accent-hover text-white border-2 border-accent shadow-lg shadow-accent/30 opacity-0 group-hover:opacity-100 transition-all duration-400 hover:scale-110 hover:shadow-xl hover:shadow-accent/50 hover:border-white group/btn"
+              className="hidden lg:flex absolute right-2 xl:right-0 top-1/2 -translate-y-1/2 xl:translate-x-16 2xl:translate-x-20 z-20 items-center justify-center w-11 h-11 xl:w-12 xl:h-12 rounded-full bg-linear-to-br from-accent to-accent-hover text-white border-2 border-accent shadow-lg shadow-accent/30 opacity-0 group-hover/swiper:opacity-100 transition-all duration-400 hover:scale-110 hover:shadow-xl hover:shadow-accent/50 hover:border-white group/btn"
               aria-label="Proyecto siguiente"
             >
               <span className="group-hover/btn:translate-x-0.5 transition-transform inline-block">
