@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import Image from 'next/image'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import Socials from '@/components/ui/socials'
 import DownloadResume from '@/components/ui/download-resume'
@@ -15,22 +15,21 @@ export default function Hero() {
       <div className="absolute bottom-20 left-0 w-72 h-72 bg-blue-600/20 rounded-full blur-3xl -z-10"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
-        <div className="relative flex justify-center md:block">
-          <div className="relative w-30 h-30 md:w-58 md:h-58 bg-linear-to-tr from-cyan-500 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-500">
-            <Link href={'#about'}>
-              <Avatar className="h-30 w-30 md:h-56 md:w-56">
-                <AvatarImage
-                  src="/images/avatar.webp"
-                  alt="Héctor Lozano - Full Stack Developer"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-                <AvatarFallback>HL</AvatarFallback>
-              </Avatar>
+        <div className="relative flex flex-col items-center">
+          <div className="relative w-38 h-38 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 bg-linear-to-tr from-cyan-500 to-blue-600 rounded-full mb-6 flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-500 overflow-hidden shrink-0">
+            <Link href={'#about'} className="relative block w-full h-full">
+              <Image
+                src="/images/avatar.webp"
+                alt="Héctor Lozano - Full Stack Developer"
+                width={716}
+                height={764}
+                priority
+                className="object-cover w-full h-full rounded-full"
+              />
             </Link>
           </div>
 
-          <div className="flex justify-center w-full md:block">
+          <div className="flex justify-center w-full">
             <Tooltip>
               <TooltipTrigger asChild>
                 <DownloadResume />
