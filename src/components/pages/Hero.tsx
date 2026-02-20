@@ -67,7 +67,7 @@ export default function Hero() {
           </div>
 
           {/* CTA */}
-          <aside className="pt-6">
+          <div className="pt-6">
             <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-2xl mx-auto mt-4 opacity-90">
               ¿Tienes un proyecto en mente, buscas un nuevo colaborador o quieres impulsar tu
               negocio?
@@ -86,7 +86,7 @@ export default function Hero() {
                 Contactar
               </Link>
             </div>
-          </aside>
+          </div>
           <div className="flex items-center pt-8">
             <Socials />
           </div>
