@@ -8,13 +8,30 @@ export default function IntroOverlay() {
   const [mounted, setMounted] = useState(true)
   const [exiting, setExiting] = useState(false)
   const dismissedRef = useRef(false)
+  const listenersRef = useRef<{
+    onWheel: (e: WheelEvent) => void
+    onKey: (e: KeyboardEvent) => void
+    onTouchStart: (e: TouchEvent) => void
+    onTouchMove: (e: TouchEvent) => void
+  } | null>(null)
+
+  const removeListeners = useCallback(() => {
+    if (listenersRef.current) {
+      window.removeEventListener('wheel', listenersRef.current.onWheel)
+      window.removeEventListener('keydown', listenersRef.current.onKey)
+      window.removeEventListener('touchstart', listenersRef.current.onTouchStart)
+      window.removeEventListener('touchmove', listenersRef.current.onTouchMove)
+      listenersRef.current = null
+    }
+  }, [])
 
   const dismiss = useCallback(() => {
     if (dismissedRef.current) return
     dismissedRef.current = true
     document.body.style.overflow = ''
+    removeListeners() // Remove listeners immediately when dismissing
     setExiting(true)
-  }, [])
+  }, [removeListeners])
 
   const handleTransitionEnd = useCallback(() => {
     setMounted(false)
@@ -41,19 +58,18 @@ export default function IntroOverlay() {
       if (Math.abs(touchY - e.touches[0].clientY) > 30) dismiss()
     }
 
+    listenersRef.current = { onWheel, onKey, onTouchStart, onTouchMove }
+
     window.addEventListener('wheel', onWheel, { passive: true })
     window.addEventListener('keydown', onKey)
     window.addEventListener('touchstart', onTouchStart, { passive: true })
     window.addEventListener('touchmove', onTouchMove, { passive: true })
 
     return () => {
-      window.removeEventListener('wheel', onWheel)
-      window.removeEventListener('keydown', onKey)
-      window.removeEventListener('touchstart', onTouchStart)
-      window.removeEventListener('touchmove', onTouchMove)
+      removeListeners()
       document.body.style.overflow = ''
     }
-  }, [dismiss])
+  }, [dismiss, removeListeners])
 
   if (!mounted) return null
 
