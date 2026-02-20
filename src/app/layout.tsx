@@ -112,7 +112,7 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   verification: {
-    google: 'paV27RuFzYP03axASIxhn7ts9rTLXZVLwzX3CJ4JPQM'
+    google: '8Neta87Cgp80hMGkZQSazt55WlvGlAuhDPDQq5NnRtc'
   }
 }
 
