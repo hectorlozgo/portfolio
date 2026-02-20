@@ -1,10 +1,8 @@
-'use client'
 import Link from 'next/link'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import Socials from '@/components/ui/socials'
 import DownloadResume from '@/components/ui/download-resume'
-import { Tooltip } from '@radix-ui/react-tooltip'
-import { TooltipContent, TooltipTrigger } from '../ui/tooltip'
 
 export default function Hero() {
   return (
@@ -21,8 +19,13 @@ export default function Hero() {
           <div className="relative w-30 h-30 md:w-58 md:h-58 bg-linear-to-tr from-cyan-500 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-500">
             <Link href={'#about'}>
               <Avatar className="h-30 w-30 md:h-56 md:w-56">
-                <AvatarImage src="/images/avatar.webp" alt="Avatar" loading="lazy" />
-                <AvatarFallback>Avatar</AvatarFallback>
+                <AvatarImage
+                  src="/images/avatar.webp"
+                  alt="Héctor Lozano - Full Stack Developer"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+                <AvatarFallback>HL</AvatarFallback>
               </Avatar>
             </Link>
           </div>
