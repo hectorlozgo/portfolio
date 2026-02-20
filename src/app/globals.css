@@ -116,6 +116,8 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-text-muted) transparent;
   }
 
   body,

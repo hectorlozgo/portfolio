@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { lusitana, montserrat } from './fonts'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -9,6 +9,16 @@ import Footer from '@/components/ui/footer'
 import './globals.css'
 
 const siteUrl = 'https://hectorlozgo.dev'
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' }
+  ]
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
