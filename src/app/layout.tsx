@@ -120,6 +120,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
+      <meta name="google-site-verification" content="aeimM4CvJlrXygZNdFOEs9snu0HK5qOGQC2s621-b6g" />
       <body className={`font-sans ${montserrat.variable} ${lusitana.variable} antialiased`}>
         <TooltipProvider delayDuration={200}>
           <IntroOverlay />
