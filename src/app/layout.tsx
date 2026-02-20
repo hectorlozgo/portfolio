@@ -8,7 +8,7 @@ import Background from '@/components/layout/background'
 import Footer from '@/components/ui/footer'
 import './globals.css'
 
-const siteUrl = 'https://hectorlozgo.vercel.app'
+const siteUrl = 'https://hectorlozgo.dev'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

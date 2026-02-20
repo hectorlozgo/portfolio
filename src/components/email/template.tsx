@@ -62,7 +62,7 @@ export default function EmailTemplate({ firstName, subject, message }: EmailTemp
               <Text className="text-slate-500 text-xs text-center m-0">
                 Este mensaje fue enviado desde tu{' '}
                 <a
-                  href="https://hectorlozgo.vercel.app"
+                  href="https://hectorlozgo.dev"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-cyan-400"
