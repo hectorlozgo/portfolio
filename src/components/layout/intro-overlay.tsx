@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import DownloadResume from '@/components/ui/download-resume'
 
 export default function IntroOverlay() {
@@ -77,7 +78,14 @@ export default function IntroOverlay() {
               className="h-1 w-20 bg-cyan-500 mx-auto rounded-full"
             />
             <p className="text-lg md:text-xl text-slate-400 font-mono">Full Stack Developer</p>
-            <DownloadResume />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <DownloadResume className="mt-4" />
+              </TooltipTrigger>
+              <TooltipContent side="bottom" className="text-white" sideOffset={6}>
+                <p>Descargar CV</p>
+              </TooltipContent>
+            </Tooltip>
           </motion.div>
 
           <motion.div
@@ -85,7 +93,7 @@ export default function IntroOverlay() {
             transition={{ duration: 2, repeat: Infinity }}
             className="absolute bottom-10 text-slate-500"
           >
-            <p className="text-sm uppercase tracking-widest">Scroll para entrar</p>
+            <p className="text-sm tracking-widest">SCROLL PARA ENTRAR</p>
           </motion.div>
 
           <motion.div

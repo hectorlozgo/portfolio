@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import Socials from '@/components/ui/socials'
 import DownloadResume from '@/components/ui/download-resume'
+import { Tooltip } from '@radix-ui/react-tooltip'
+import { TooltipContent, TooltipTrigger } from '../ui/tooltip'
 
 export default function Hero() {
   return (
@@ -26,7 +28,14 @@ export default function Hero() {
           </div>
 
           <div className="flex justify-center w-full md:block">
-            <DownloadResume />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <DownloadResume />
+              </TooltipTrigger>
+              <TooltipContent side="bottom" sideOffset={6}>
+                <p>Descargar CV</p>
+              </TooltipContent>
+            </Tooltip>
           </div>
         </div>
 

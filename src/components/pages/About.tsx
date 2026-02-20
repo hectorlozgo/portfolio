@@ -24,9 +24,6 @@ export default function About() {
               No todo es código, son experiencias digitales que resuelven problemas reales.
             </p>
           </div>
-          {/* <h2 className="text-2xl pb-4 sm:text-3xl md:text-4xl font-bold text-center mb-8">
-            Sobre <span className="text-accent">Mí</span>
-          </h2> */}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div className="space-y-10">
