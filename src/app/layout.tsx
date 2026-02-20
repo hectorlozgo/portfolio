@@ -110,7 +110,10 @@ export const metadata: Metadata = {
       { rel: 'icon', url: '/icon-512.png', sizes: '512x512', type: 'image/png' }
     ]
   },
-  manifest: '/manifest.json'
+  manifest: '/manifest.json',
+  verification: {
+    google: 'paV27RuFzYP03axASIxhn7ts9rTLXZVLwzX3CJ4JPQM'
+  }
 }
 
 export default function RootLayout({
@@ -120,7 +123,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <meta name="google-site-verification" content="paV27RuFzYP03axASIxhn7ts9rTLXZVLwzX3CJ4JPQM" />
       <body className={`font-sans ${montserrat.variable} ${lusitana.variable} antialiased`}>
         <TooltipProvider delayDuration={200}>
           <IntroOverlay />
