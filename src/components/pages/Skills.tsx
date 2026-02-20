@@ -36,7 +36,7 @@ export default function Skill({ title, titleSpan, skills }: Props) {
               return (
                 <div
                   key={index}
-                  className="group relative p-2 mx-8 flex items-center justify-center cursor-pointer"
+                  className="group relative p-2 mx-8 flex items-center justify-center"
                 >
                   <Tooltip key={index}>
                     <TooltipTrigger asChild>

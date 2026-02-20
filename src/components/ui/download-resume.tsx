@@ -1,5 +1,3 @@
-'use client'
-
 import { Download } from '@/icons'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 

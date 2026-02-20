@@ -99,7 +99,7 @@ export default function IntroOverlay() {
       </div>
 
       {/* Scroll hint */}
-      <div className="absolute bottom-10 text-slate-500 animate-pulse">
+      <div className="absolute bottom-20 text-slate-100 animate-pulse">
         <p className="text-sm tracking-widest">SCROLL PARA ENTRAR</p>
       </div>
 

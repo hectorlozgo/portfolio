@@ -1,5 +1,3 @@
-'use client'
-
 import { Briefcase, Map } from '@/icons'
 import Timeline from '@/components/ui/timeline'
 import Skills from '@/components/pages/Skills'

@@ -1,5 +1,3 @@
-'use client'
-
 import { ComponentProps } from 'react'
 import { Root, Image, Fallback } from '@radix-ui/react-avatar'
 import { cn } from '@/lib/utils'
@@ -18,7 +16,7 @@ function AvatarImage({ className, ...props }: ComponentProps<typeof Image>) {
   return (
     <Image
       data-slot="avatar-image"
-      className={cn('aspect-square size-full', className)}
+      className={cn('size-full object-cover', className)}
       alt="Avatar"
       {...props}
     />

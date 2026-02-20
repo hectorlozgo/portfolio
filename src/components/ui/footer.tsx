@@ -1,4 +1,3 @@
-'use client'
 import Socials from '@/components/ui/socials'
 
 const Footer = () => {
