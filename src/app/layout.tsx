@@ -91,7 +91,7 @@ export const metadata: Metadata = {
     siteName: 'Héctor Lozano Portfolio',
     images: [
       {
-        url: '/og-image.png',
+        url: '/images/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Héctor Lozano - Full Stack Developer Portfolio'
@@ -105,7 +105,7 @@ export const metadata: Metadata = {
     title: 'Héctor Lozano - Full Stack Developer',
     description:
       'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en desarrollo web usando tecnologías modernas.',
-    images: ['/og-image.png'],
+    images: ['/images/og-image.png'],
     creator: '@hectorlozgo'
   },
   icons: {
