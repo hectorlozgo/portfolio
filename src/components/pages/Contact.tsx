@@ -8,6 +8,7 @@ export default function Contact() {
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
+  const [rateLimitError, setRateLimitError] = useState<string | null>(null)
 
   const [formData, setFormData] = useState<ContactFormData>(contactInitialData)
 
@@ -22,6 +23,7 @@ export default function Contact() {
       setErrors((prev) => ({ ...prev, [name]: undefined }))
     }
     setSubmitSuccess(false)
+    setRateLimitError(null)
   }
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
@@ -29,6 +31,7 @@ export default function Contact() {
     setErrors({})
     setIsSubmitting(true)
     setSubmitSuccess(false)
+    setRateLimitError(null)
 
     try {
       const parsed = contactSchema.safeParse(formData)
@@ -49,6 +52,16 @@ export default function Contact() {
       })
 
       if (!response.ok) {
+        // Manejar específicamente el error de rate limiting
+        if (response.status === 429) {
+          const errorData = await response.json()
+          if (errorData.type === 'RATE_LIMIT_EXCEEDED') {
+            setRateLimitError(
+              errorData.message || 'Has alcanzado el límite de envíos. Intenta más tarde.'
+            )
+            return
+          }
+        }
         throw new Error('Error al enviar el mensaje')
       }
 
@@ -95,6 +108,7 @@ export default function Contact() {
             errors={errors}
             isSubmitting={isSubmitting}
             submitSuccess={submitSuccess}
+            rateLimitError={rateLimitError}
             isFormIncomplete={isFormIncomplete}
           />
         </div>

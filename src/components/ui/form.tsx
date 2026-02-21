@@ -8,6 +8,7 @@ interface FormProps {
   errors: Record<string, string>
   isSubmitting: boolean
   submitSuccess: boolean
+  rateLimitError: string | null
   isFormIncomplete: boolean
 }
 
@@ -20,6 +21,7 @@ export const FormContact = ({
   errors,
   isSubmitting,
   submitSuccess,
+  rateLimitError,
   isFormIncomplete
 }: FormProps) => {
   const inputClass = (error?: string) => `
@@ -100,7 +102,13 @@ export const FormContact = ({
       {submitSuccess && (
         <div className="p-4 text-center font-semibold text-emerald-800 dark:text-green-400">
           <p>¡Mensaje enviado correctamente!</p>
-          <p>Gracias por contactar, pronto recibirá una respuesta.</p>
+          <p>Gracias por contactar, pronto recibirás una respuesta.</p>
+        </div>
+      )}
+
+      {rateLimitError && (
+        <div className="p-4 text-center font-bold text-red-800">
+          <p>{rateLimitError}</p>
         </div>
       )}
     </form>
