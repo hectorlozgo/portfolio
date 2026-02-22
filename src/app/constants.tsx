@@ -71,7 +71,7 @@ export const PROJECTS = [
   {
     title: 'Sergio Fuentes Trainer',
     description:
-      'Website entrenador personal Sergio Fuentes, con información sobre servicios, testimonios y contacto.',
+      'Freelance Website para entrenador personal Sergio Fuentes, con información sobre servicios, testimonios y contacto.',
     image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771528130/sft_r5ktdf.png',
     link: 'https://github.com/hectorlozgo',
     demo: 'https://sergiofuentes-trainer.vercel.app',
@@ -80,11 +80,30 @@ export const PROJECTS = [
   {
     title: 'Flowkan',
     description:
-      'Aplicación de gestión de tareas con drag & drop, notificaciones en tiempo real, colaboración en equipo y generación de tareas con IA.',
-    image: 'https://picsum.photos/600/400?text=Flowkan',
-    link: 'https://github.com/hectorlozgo/flowkan',
+      'Colaboración en equipo para el desarrollo de una aplicación de gestión de tareas con drag & drop, notificaciones en tiempo real y generación de tareas con IA.',
+    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771708268/flowkan_c5u1rc.png',
+    link: 'https://github.com/Flowkan/flowkan',
     demo: '',
     technologies: ['API REST', 'React', 'Express', 'PostgreSQL', 'Docker', 'Sentry', 'RabbitMQ']
+  },
+  {
+    title: 'Susnails Lis',
+    description:
+      'Manicura y pedicura profesional a domicilio. Porque para lucir unas uñas perfectas no hay que salir de casa.',
+    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771718590/susnails_g2taca.png',
+    link: '',
+    demo: '',
+    technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux']
+  },
+  {
+    title: 'Boilerplate MonoRepo',
+    description:
+      'Template para proyectos Full Stack, con configuración inicial de tecnologías y herramientas comunes.',
+    image:
+      'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771714305/monorepo-starter_1_xpuum8.png',
+    link: 'https://github.com/hectorlozgo/monorepo-starter',
+    demo: '',
+    technologies: ['Node.js', 'Express', 'React', 'TypeScript', 'Docker', 'Commitlint']
   },
   {
     title: 'Nodepop',
@@ -94,14 +113,5 @@ export const PROJECTS = [
     link: 'https://github.com/hectorlozgo',
     demo: '',
     technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux']
-  },
-  {
-    title: 'Boilerplate Full Stack',
-    description:
-      'Boilerplate para proyectos Full Stack, con configuración inicial de tecnologías y herramientas comunes.',
-    image: 'https://picsum.photos/600/400?text=Boilerplate+Full+Stack',
-    link: 'https://github.com/hectorlozgo',
-    demo: '',
-    technologies: ['Node.js', 'Express', 'React', 'TypeScript', 'Docker', 'Commitlint']
   }
 ]

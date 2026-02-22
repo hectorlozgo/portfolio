@@ -4,6 +4,8 @@ Allow: /
 
 # Host
 Host: https://hectorlozgo.dev
+Host: https://www.hectorlozgo.dev
 
 # Sitemaps
 Sitemap: https://hectorlozgo.dev/sitemap.xml
+Sitemap: https://www.hectorlozgo.dev/sitemap.xml
