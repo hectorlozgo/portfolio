@@ -120,10 +120,7 @@ export const metadata: Metadata = {
       { rel: 'icon', url: '/icon-512.png', sizes: '512x512', type: 'image/png' }
     ]
   },
-  manifest: '/manifest.json',
-  verification: {
-    google: '8Neta87Cgp80hMGkZQSazt55WlvGlAuhDPDQq5NnRtc'
-  }
+  manifest: '/manifest.json'
 }
 
 export default function RootLayout({
