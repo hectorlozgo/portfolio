@@ -2,8 +2,8 @@
 
 @theme {
   /* Font Families */
-  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Lusitana', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-lusitana), ui-sans-serif, system-ui, sans-serif;
 
   /* Animations */
   --animate-fade-in-up: fade-in-up 0.8s ease-out forwards;

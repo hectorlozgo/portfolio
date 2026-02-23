@@ -23,6 +23,7 @@ export default function Hero() {
                 width={716}
                 height={764}
                 priority
+                sizes="(max-width: 640px) 152px, (max-width: 768px) 192px, (max-width: 1024px) 224px, 256px"
                 className="object-cover w-full h-full rounded-full"
               />
             </Link>

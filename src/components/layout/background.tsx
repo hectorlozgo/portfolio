@@ -1,7 +1,7 @@
 'use client'
 
-import LightPillar from './light-pillar'
 import { useTheme } from 'next-themes'
+import LightPillar from './light-pillar'
 
 export default function Background() {
   const { resolvedTheme } = useTheme()
