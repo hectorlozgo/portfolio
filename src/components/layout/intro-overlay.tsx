@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import DownloadResume from '@/components/ui/download-resume'
 
 export default function IntroOverlay() {
@@ -88,14 +87,7 @@ export default function IntroOverlay() {
           style={{ transformOrigin: 'left' }}
         />
         <p className="text-lg md:text-xl text-slate-400 font-mono">Full Stack Developer</p>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <DownloadResume className="mt-4" />
-          </TooltipTrigger>
-          <TooltipContent side="bottom" className="text-white" sideOffset={6}>
-            <p>Descargar CV</p>
-          </TooltipContent>
-        </Tooltip>
+        <DownloadResume className="mt-4" />
       </div>
 
       {/* Scroll hint */}

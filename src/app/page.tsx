@@ -1,6 +1,7 @@
 import dynamic from 'next/dynamic'
 import { Suspense } from 'react'
 import Hero from '@/components/pages/Hero'
+import IntroOverlay from '@/components/layout/intro-overlay'
 
 // Lazy load components below the fold
 const About = dynamic(() => import('@/components/pages/About'), {
@@ -29,17 +30,20 @@ const Contact = dynamic(() => import('@/components/pages/Contact'), {
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Suspense fallback={<div className="min-h-screen" />}>
-        <About />
-      </Suspense>
-      <Suspense fallback={<div className="min-h-screen" />}>
-        <Projects />
-      </Suspense>
-      <Suspense fallback={<div className="min-h-screen" />}>
-        <Contact />
-      </Suspense>
-    </main>
+    <>
+      <IntroOverlay />
+      <main>
+        <Hero />
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <About />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Projects />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Contact />
+        </Suspense>
+      </main>
+    </>
   )
 }

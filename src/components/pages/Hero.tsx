@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import Socials from '@/components/ui/socials'
 import DownloadResume from '@/components/ui/download-resume'
 
@@ -30,14 +29,7 @@ export default function Hero() {
           </div>
 
           <div className="flex justify-center w-full">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DownloadResume />
-              </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={6}>
-                <p>Descargar CV</p>
-              </TooltipContent>
-            </Tooltip>
+            <DownloadResume />
           </div>
         </div>
 
