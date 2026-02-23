@@ -1,5 +1,6 @@
 import { ChangeEvent, SubmitEvent } from 'react'
 import { ContactFormData } from '@/schemas/contact'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 interface FormProps {
   formData: ContactFormData
@@ -74,7 +75,7 @@ export const FormContact = ({
       <div>
         <div className="flex justify-end mb-1">
           <span
-            className={`text-sm ${formData.message.length > MAX_MESSAGE_LENGTH ? 'text-red-700' : 'text-slate-400'}`}
+            className={`text-sm ${formData.message.length > MAX_MESSAGE_LENGTH ? 'text-red-700' : 'text-text-muted'}`}
           >
             {charCounter(formData.message.length, MAX_MESSAGE_LENGTH)}
           </span>
@@ -90,14 +91,23 @@ export const FormContact = ({
         {errors.message && <p className="mt-1 text-sm text-red-500">{errors.message}</p>}
       </div>
 
-      <button
-        type="submit"
-        aria-label="Enviar formulario"
-        disabled={isSubmitting || isFormIncomplete}
-        className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {isSubmitting ? 'Enviando...' : 'Enviar Mensaje'}
-      </button>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div className="w-fit cursor-default">
+            <button
+              type="submit"
+              aria-label="Enviar formulario"
+              disabled={isSubmitting || isFormIncomplete}
+              className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isSubmitting ? 'Enviando...' : 'Enviar Mensaje'}
+            </button>
+          </div>
+        </TooltipTrigger>
+        <TooltipContent side="top" sideOffset={4} className="ml-10">
+          {isFormIncomplete ? 'Completa todos los campos' : 'Enviar'}
+        </TooltipContent>
+      </Tooltip>
 
       {submitSuccess && (
         <div className="p-4 text-center font-semibold text-emerald-800 dark:text-green-400">
