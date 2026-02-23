@@ -1,102 +1,141 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowDown } from '@/icons'
 import DownloadResume from '@/components/ui/download-resume'
 
 export default function IntroOverlay() {
-  const [mounted, setMounted] = useState(true)
-  const [exiting, setExiting] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
+  const [isExiting, setIsExiting] = useState(false)
   const dismissedRef = useRef(false)
-  const listenersRef = useRef<{
-    onWheel: (e: WheelEvent) => void
-    onKey: (e: KeyboardEvent) => void
-    onTouchStart: (e: TouchEvent) => void
-    onTouchMove: (e: TouchEvent) => void
-  } | null>(null)
-
-  const removeListeners = useCallback(() => {
-    if (listenersRef.current) {
-      window.removeEventListener('wheel', listenersRef.current.onWheel)
-      window.removeEventListener('keydown', listenersRef.current.onKey)
-      window.removeEventListener('touchstart', listenersRef.current.onTouchStart)
-      window.removeEventListener('touchmove', listenersRef.current.onTouchMove)
-      listenersRef.current = null
-    }
-  }, [])
+  const scrollDataRef = useRef({
+    count: 0,
+    lastTime: 0,
+    direction: 0,
+    totalDelta: 0
+  })
 
   const dismiss = useCallback(() => {
     if (dismissedRef.current) return
     dismissedRef.current = true
+    setIsExiting(true)
     document.body.style.overflow = ''
-    removeListeners() // Remove listeners immediately when dismissing
-    setExiting(true)
-  }, [removeListeners])
-
-  const handleTransitionEnd = useCallback(() => {
-    setMounted(false)
-    setTimeout(() => {
-      document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth' })
-    }, 50)
   }, [])
 
+  const handleTransitionEnd = useCallback(() => {
+    if (isExiting) {
+      setIsVisible(false)
+      setTimeout(() => {
+        document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth' })
+      }, 50)
+    }
+  }, [isExiting])
+
   useEffect(() => {
+    if (!isVisible) return
+
     window.scrollTo(0, 0)
     document.body.style.overflow = 'hidden'
 
-    const onWheel = (e: WheelEvent) => Math.abs(e.deltaY) > 10 && dismiss()
-    const onKey = (e: KeyboardEvent) => {
-      if (['ArrowDown', 'ArrowUp', 'Space', 'PageDown'].includes(e.code)) {
+    const handleWheel = (e: WheelEvent) => {
+      const now = Date.now()
+      const scrollData = scrollDataRef.current
+      const timeDiff = now - scrollData.lastTime
+      const currentDir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0
+
+      // Ignorar micro-scrolls (ruido del trackpad/hover)
+      if (Math.abs(e.deltaY) < 20) return
+
+      // Reset si pasó mucho tiempo o cambió dirección
+      if (timeDiff > 600 || currentDir !== scrollData.direction) {
+        scrollData.count = 0
+        scrollData.totalDelta = 0
+        scrollData.direction = currentDir
+      }
+
+      scrollData.lastTime = now
+      scrollData.count++
+      scrollData.totalDelta += Math.abs(e.deltaY)
+
+      // Dismiss: al menos 4 scrolls significativos O scroll acumulado > 300px
+      if (scrollData.count >= 4 || scrollData.totalDelta > 300) {
+        dismiss()
+      }
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (['ArrowDown', 'Space', 'PageDown', 'Enter'].includes(e.code)) {
         e.preventDefault()
         dismiss()
       }
     }
 
-    let touchY = 0
-    const onTouchStart = (e: TouchEvent) => (touchY = e.touches[0].clientY)
-    const onTouchMove = (e: TouchEvent) => {
-      if (Math.abs(touchY - e.touches[0].clientY) > 30) dismiss()
+    let touchStartY = 0
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY
     }
 
-    listenersRef.current = { onWheel, onKey, onTouchStart, onTouchMove }
+    const handleTouchMove = (e: TouchEvent) => {
+      const diff = touchStartY - e.touches[0].clientY
+      if (Math.abs(diff) > 100) {
+        dismiss()
+      }
+    }
 
-    window.addEventListener('wheel', onWheel, { passive: true })
-    window.addEventListener('keydown', onKey)
-    window.addEventListener('touchstart', onTouchStart, { passive: true })
-    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    // Esperar 1.5s antes de activar los listeners
+    const timeoutId = setTimeout(() => {
+      if (!dismissedRef.current) {
+        window.addEventListener('wheel', handleWheel, { passive: true })
+        window.addEventListener('keydown', handleKeyDown)
+        window.addEventListener('touchstart', handleTouchStart, { passive: true })
+        window.addEventListener('touchmove', handleTouchMove, { passive: true })
+      }
+    }, 1500)
 
     return () => {
-      removeListeners()
+      clearTimeout(timeoutId)
+      window.removeEventListener('wheel', handleWheel)
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('touchstart', handleTouchStart)
+      window.removeEventListener('touchmove', handleTouchMove)
       document.body.style.overflow = ''
     }
-  }, [dismiss, removeListeners])
+  }, [dismiss, isVisible])
 
-  if (!mounted) return null
+  if (!isVisible) return null
 
   return (
     <div
       onTransitionEnd={handleTransitionEnd}
-      className={`fixed inset-0 z-100 flex flex-col items-center justify-center bg-slate-900 text-white will-change-transform transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.43,0.13,0.23,0.96)] ${
-        exiting ? 'opacity-0 -translate-y-full' : 'opacity-100 translate-y-0'
+      className={`fixed inset-0 z-100 flex flex-col items-center justify-center bg-slate-900 text-white transition-all duration-1000 ease-[cubic-bezier(0.43,0.13,0.23,0.96)] ${
+        isExiting ? 'opacity-0 -translate-y-full' : 'opacity-100 translate-y-0'
       }`}
     >
       {/* Main content */}
-      <div className="text-center space-y-4 p-4 animate-intro-content">
+      <div className="text-center space-y-6 p-4 animate-intro-content">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Héctor Lozano</h1>
         <div
           className="h-1 w-20 bg-cyan-500 mx-auto rounded-full animate-intro-line"
           style={{ transformOrigin: 'left' }}
         />
         <p className="text-lg md:text-xl text-slate-400 font-mono">Full Stack Developer</p>
-        <DownloadResume className="mt-4" />
+        <div className="pt-4">
+          <DownloadResume />
+        </div>
       </div>
 
-      {/* Scroll hint */}
-      <div className="absolute bottom-20 text-slate-100 animate-pulse">
-        <p className="text-sm tracking-widest">SCROLL PARA ENTRAR</p>
-      </div>
+      {/* Scroll indicator con animación mejorada */}
+      <button
+        onClick={dismiss}
+        className="absolute bottom-12 text-slate-200 flex flex-col items-center gap-2 hover:text-white transition-colors group cursor-pointer"
+        aria-label="Scroll para continuar"
+      >
+        <p className="text-sm tracking-widest font-medium">SCROLL PARA ENTRAR</p>
+        <ArrowDown className="w-6 h-6 animate-bounce group-hover:translate-y-1 transition-transform" />
+      </button>
 
-      {/* Background glow — opacity-only animation avoids transform conflicts */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-125 bg-cyan-500/20 rounded-full blur-[100px] -z-10 animate-intro-glow" />
+      {/* Background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-125 bg-cyan-500/20 rounded-full blur-[100px] -z-10 animate-intro-glow pointer-events-none" />
     </div>
   )
 }

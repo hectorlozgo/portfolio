@@ -52,3 +52,7 @@ export const ArrowLeft = (props: IconWithoutName) => (
 export const ArrowRight = (props: IconWithoutName) => (
   <Icon icon="lucide:chevron-right" width={24} {...props} />
 )
+
+export const ArrowDown = (props: IconWithoutName) => (
+  <Icon icon="lucide:chevron-down" width={24} {...props} />
+)
