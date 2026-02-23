@@ -7,7 +7,7 @@ import Background from '@/components/layout/background'
 import Footer from '@/components/ui/footer'
 import './globals.css'
 
-const siteUrl = 'https://hectorlozgo.dev'
+export const siteUrl = 'https://hectorlozgo.dev'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: '%s | Héctor Lozano'
   },
   description:
-    'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en webs usando tecnologías como TypeScript, React, Next, Node, entre otras.',
+    'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en creación de aplicaciones web responsivas utilizando tecnologías como TypeScript, React, Tailwind CSS, Next.js, Node.js, MongoDB, PostgreSQL, entre otras.',
   keywords: [
     'Héctor Lozano',
     'Portfolio',
@@ -85,12 +85,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Héctor Lozano - Full Stack Developer',
     description:
-      'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en desarrollo web usando tecnologías modernas como TypeScript, React, Next.js, Node.js y más.',
+      'Desarrollador full stack con experiencia en creación de aplicaciones web responsivas usando tecnologías modernas como TypeScript, React, Tailwind CSS, Next.js, Node.js, MongoDB, PostgreSQL, entre otras.',
     url: siteUrl,
-    siteName: 'Héctor Lozano Portfolio',
+    siteName: 'Héctor Lozano - Portfolio',
     images: [
       {
-        url: '/images/og-image.png',
+        url: `${siteUrl}/images/og-image.png`,
         width: 1200,
         height: 630,
         alt: 'Héctor Lozano - Full Stack Developer Portfolio'
@@ -103,8 +103,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Héctor Lozano - Full Stack Developer',
     description:
-      'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en desarrollo web usando tecnologías modernas.',
-    images: ['/images/og-image.png'],
+      'Desarrollador full stack con experiencia en creación de aplicaciones web responsivas usando tecnologías modernas como TypeScript, React, Tailwind CSS, Next.js, Node.js, MongoDB, PostgreSQL, entre otras.',
+    images: [`${siteUrl}/images/og-image.png`],
     creator: '@hectorlozgo'
   },
   icons: {
