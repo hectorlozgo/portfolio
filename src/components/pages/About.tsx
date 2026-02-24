@@ -1,9 +1,16 @@
+'use client'
 import { Briefcase, Map } from '@/icons'
 import Timeline from '@/components/ui/timeline'
 import Skills from '@/components/pages/Skills'
 import { SKILLS_ITEMS, SKILLS_TOOLS } from '@/app/constants'
+import { useCurrentYear } from '@/hooks/use-current-year'
+
+const EXPERIENCE_INITIAL_YEAR = 2024
 
 export default function About() {
+  const currentYear = useCurrentYear()
+  const yearsOfExperience = currentYear - EXPERIENCE_INITIAL_YEAR
+
   return (
     <section id="about" className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden">
       <div className="relative z-10 pt-8">
@@ -39,7 +46,6 @@ export default function About() {
                 me encuentres aprendiendo sobre arquitectura de software o refactorizando código.
               </p>
 
-              {/* Iconos */}
               <div className="grid grid-cols-2 gap-4 pt-4">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-secondary rounded-lg text-accent">
@@ -47,7 +53,7 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-md text-text-main">Experiencia</p>
-                    <p className="font-semibold">1 Año</p>
+                    <p className="font-semibold">{yearsOfExperience} Años</p>
                   </div>
                 </div>
 
@@ -63,7 +69,6 @@ export default function About() {
               </div>
             </div>
 
-            {/* Right Side — Timeline */}
             <Timeline />
           </div>
           {/* Skills */}

@@ -1,6 +1,9 @@
+'use client'
 import Socials from '@/components/ui/socials'
+import { useCurrentYear } from '@/hooks/use-current-year'
 
 const Footer = () => {
+  const currentYear = useCurrentYear()
   return (
     <footer className="relative z-10 border-t border-white/5 bg-primary/20 backdrop-blur-xl">
       {/* Gradient Line */}
@@ -18,7 +21,7 @@ const Footer = () => {
           <div className="flex flex-col items-center md:items-end gap-4">
             <Socials />
             <p className="text-text-muted/60 text-xs font-medium">
-              &copy; {new Date().getFullYear()} Héctor Lozano. Todos los derechos reservados.
+              &copy; {currentYear} Héctor Lozano. Todos los derechos reservados.
             </p>
           </div>
         </div>
