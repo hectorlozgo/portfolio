@@ -17,7 +17,7 @@ export default function Skill({ title, titleSpan, skills }: Props) {
     <section id="skills" className="py-2 md:py-4 max-w-7xl">
       <div className="relative z-10 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-md text-2xl pb-2 sm:text-2xl md:text-3xl font-heading text-center mb-2">
+          <h3 className="text-md text-2xl pb-2 sm:text-2xl md:text-3xl text-center mb-2">
             {title} <span className="text-accent">{titleSpan}</span>
           </h3>
 

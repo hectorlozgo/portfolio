@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { lusitana } from './fonts'
 
 export default function NotFound() {
   return (
@@ -11,17 +10,16 @@ export default function NotFound() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* 404 Number */}
         <div className="mb-8 relative">
-          <h1
-            className={`${lusitana.className} text-9xl sm:text-[12rem] md:text-[14rem] font-bold text-transparent bg-clip-text bg-linear-to-r from-accent via-blue-500 to-cyan-500 animate-fade-in-up`}
-          >
+          <h1 className="text-9xl sm:text-[12rem] md:text-[14rem] font-bold text-transparent bg-clip-text bg-linear-to-r from-accent via-blue-500 to-cyan-500 animate-fade-in-up">
             404
           </h1>
           <div className="absolute inset-0 -z-10 blur-3xl opacity-30">
-            <h1
-              className={`${lusitana.className} text-9xl sm:text-[12rem] md:text-[14rem] font-bold text-accent`}
+            <span
+              aria-hidden="true"
+              className="text-9xl sm:text-[12rem] md:text-[14rem] font-bold text-accent"
             >
               404
-            </h1>
+            </span>
           </div>
         </div>
 
