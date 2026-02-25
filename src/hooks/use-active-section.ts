@@ -3,9 +3,17 @@
 import { useState, useEffect } from 'react'
 
 export const useActiveSection = (sectionIds: string[]) => {
-  const [activeSection, setActiveSection] = useState<string>(sectionIds[0])
+  const [activeSection, setActiveSection] = useState<string>(sectionIds[0] ?? '')
 
   useEffect(() => {
+    if (sectionIds.length === 0) return
+
+    const sectionElements = sectionIds
+      .map((sectionId) => document.getElementById(sectionId))
+      .filter((element): element is HTMLElement => Boolean(element))
+
+    if (sectionElements.length === 0) return
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -15,21 +23,15 @@ export const useActiveSection = (sectionIds: string[]) => {
         })
       },
       {
-        root: null,
-        threshold: 0.3
+        threshold: [0.2, 0.4, 0.6],
+        rootMargin: '-80px 0px -45% 0px'
       }
     )
 
-    sectionIds.forEach((section) => {
-      const element = document.getElementById(section)
-      if (element) observer.observe(element)
-    })
+    sectionElements.forEach((element) => observer.observe(element))
 
     return () => {
-      sectionIds.forEach((section) => {
-        const element = document.getElementById(section)
-        if (element) observer.unobserve(element)
-      })
+      observer.disconnect()
     }
   }, [sectionIds])
 

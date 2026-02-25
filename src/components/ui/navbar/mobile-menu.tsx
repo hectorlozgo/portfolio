@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { MouseEvent } from 'react'
 import Socials from '@/components/ui/socials'
 
 interface MobileMenuProps {
@@ -9,6 +10,17 @@ interface MobileMenuProps {
 }
 
 export const MobileMenu = ({ isOpen, setIsOpen, navLinks, activeSection }: MobileMenuProps) => {
+  const handleSectionNavigation = (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    event.preventDefault()
+
+    const targetSection = document.getElementById(sectionId)
+    if (!targetSection) return
+
+    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    setIsOpen(false)
+  }
+
   if (!isOpen) return null
 
   return (
@@ -23,7 +35,7 @@ export const MobileMenu = ({ isOpen, setIsOpen, navLinks, activeSection }: Mobil
                 ? 'bg-primary text-accent'
                 : 'text-text-muted hover:text-accent hover:bg-primary'
             }`}
-            onClick={() => setIsOpen(false)}
+            onClick={(event) => handleSectionNavigation(event, link.id)}
           >
             {link.name}
           </Link>

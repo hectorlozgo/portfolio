@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useActiveSection } from '@/hooks/use-active-section'
 import { NAV_LINKS } from '@/components/ui/navbar/navigation-data'
 import { Logo } from '@/components/ui/navbar/logo'
@@ -10,7 +10,9 @@ import { MobileMenu } from '@/components/ui/navbar/mobile-menu'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const activeSection = useActiveSection(NAV_LINKS.map((link) => link.id))
+  const sectionIds = useMemo(() => NAV_LINKS.map((link) => link.id), [])
+  const observedSection = useActiveSection(sectionIds)
+  const activeSection = observedSection || sectionIds[0]
 
   return (
     <nav className="w-full">
