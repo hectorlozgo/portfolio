@@ -26,7 +26,10 @@ export default function IntroOverlay() {
     if (isExiting) {
       setIsVisible(false)
       setTimeout(() => {
-        document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth' })
+        const sectionId = window.location.hash.slice(1) || 'home'
+        const targetSection = document.getElementById(sectionId) || document.getElementById('home')
+
+        targetSection?.scrollIntoView({ behavior: 'smooth' })
       }, 50)
     }
   }, [isExiting])
