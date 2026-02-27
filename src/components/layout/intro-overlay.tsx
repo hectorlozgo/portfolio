@@ -26,6 +26,7 @@ export default function IntroOverlay() {
     if (isExiting) {
       setIsVisible(false)
       // Restaurar overflow solo cuando la animación termine
+      document.documentElement.style.overflow = ''
       document.body.style.overflow = ''
 
       // Forzar scroll al inicio antes de navegar
@@ -45,6 +46,7 @@ export default function IntroOverlay() {
     if (!isVisible) return
 
     window.scrollTo(0, 0)
+    document.documentElement.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
 
     const handleWheel = (e: WheelEvent) => {
@@ -99,11 +101,10 @@ export default function IntroOverlay() {
       }
     }
 
-    // Prevenir scroll con el teclado durante el overlay
-    const preventScroll = (e: Event) => {
+    // Prevenir scroll de forma menos agresiva
+    const preventScroll = () => {
       if (window.scrollY !== 0) {
-        e.preventDefault()
-        window.scrollTo(0, 0)
+        window.scrollTo({ top: 0, behavior: 'instant' })
       }
     }
 
@@ -114,7 +115,7 @@ export default function IntroOverlay() {
         window.addEventListener('keydown', handleKeyDown)
         window.addEventListener('touchstart', handleTouchStart, { passive: true })
         window.addEventListener('touchmove', handleTouchMove, { passive: true })
-        window.addEventListener('scroll', preventScroll, { passive: false })
+        window.addEventListener('scroll', preventScroll, { passive: true })
       }
     }, 1500)
 
@@ -127,6 +128,7 @@ export default function IntroOverlay() {
       window.removeEventListener('scroll', preventScroll)
       // Solo quitar overflow: hidden cuando el componente se desmonte completamente
       if (!isVisible) {
+        document.documentElement.style.overflow = ''
         document.body.style.overflow = ''
       }
     }
@@ -137,7 +139,7 @@ export default function IntroOverlay() {
   return (
     <div
       onTransitionEnd={handleTransitionEnd}
-      className={`fixed inset-0 z-100 flex flex-col items-center justify-center bg-slate-900 text-white transition-all duration-1000 ease-[cubic-bezier(0.43,0.13,0.23,0.96)] ${
+      className={`intro-overlay-active fixed inset-0 z-100 flex flex-col items-center justify-center bg-slate-900 text-white transition-all duration-1000 ease-[cubic-bezier(0.43,0.13,0.23,0.96)] ${
         isExiting ? 'opacity-0 -translate-y-full' : 'opacity-100 translate-y-0'
       }`}
     >

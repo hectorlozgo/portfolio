@@ -120,6 +120,16 @@
     scrollbar-color: var(--color-text-muted) transparent;
   }
 
+  /* Ocultar scrollbar durante intro-overlay */
+  html:has(.intro-overlay-active) {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html:has(.intro-overlay-active)::-webkit-scrollbar {
+    display: none;
+  }
+
   body,
   main,
   footer {
