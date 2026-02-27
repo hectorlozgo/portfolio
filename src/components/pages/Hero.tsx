@@ -25,6 +25,7 @@ export default function Hero() {
             <button
               onClick={() => handleScrollTo('about')}
               className="relative block w-full h-full cursor-pointer"
+              aria-label="Ir a sección sobre mí"
             >
               <Image
                 src="/images/avatar.webp"
@@ -61,7 +62,7 @@ export default function Hero() {
             {['React', 'Next.js', 'TailwindCSS', 'TypeScript', 'Node.js'].map((tech) => (
               <span
                 key={tech}
-                className="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700/50 text-slate-300 text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition-all duration-300"
+                className="px-4 py-2 rounded-lg bg-secondary/45 border-2 border-accent/30 text-text-main text-sm font-medium hover:border-accent hover:bg-accent/10 transition-all duration-300"
               >
                 {tech}
               </span>
@@ -80,13 +81,15 @@ export default function Hero() {
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <button
               onClick={() => handleScrollTo('projects')}
+              aria-label="Ver proyectos destacados"
               className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
             >
               Ver Proyectos
             </button>
             <button
               onClick={() => handleScrollTo('contact')}
-              className="inline-flex items-center px-6 py-3 border border-slate-600 text-base font-medium rounded-2xl text-text-muted bg-transparent transition-all duration-300 hover:bg-secondary hover:text-text-main"
+              aria-label="Ir a formulario de contacto"
+              className="inline-flex items-center px-6 py-3 border-2 border-text-muted/30 text-base font-medium rounded-2xl text-text-muted bg-transparent transition-all duration-300 hover:bg-secondary hover:text-text-main hover:border-text-main/50"
             >
               Contactar
             </button>

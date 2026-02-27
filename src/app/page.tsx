@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <>
       <IntroOverlay />
-      <main>
+      <main id="main-content">
         <Hero />
         <Suspense fallback={<div className="min-h-screen" />}>
           <About />

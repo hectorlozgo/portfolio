@@ -25,7 +25,7 @@ export default function About() {
                 <span className="absolute -bottom-2 left-0 w-full h-1 bg-linear-to-r from-transparent via-accent to-transparent rounded-full animate-scale-x" />
               </span>
             </h2>
-            <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4 opacity-90">
+            <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4">
               No todo es código, son experiencias digitales que resuelven problemas reales.
             </p>
           </div>

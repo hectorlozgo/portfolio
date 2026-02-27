@@ -33,7 +33,7 @@ export default function Projects() {
                 <span className="absolute -bottom-2 left-0 w-full h-1 bg-linear-to-r from-transparent via-accent to-transparent rounded-full animate-scale-x" />
               </span>
             </h2>
-            <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4 opacity-90">
+            <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4">
               Explora algunos de mis proyectos donde transformo ideas en experiencias digitales.
             </p>
           </div>
@@ -155,7 +155,7 @@ export default function Projects() {
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border-2 border-text-muted/20 text-text-muted hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300 hover:scale-105 hover:shadow-lg relative overflow-hidden"
+                          className="group/btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border-2 border-text-muted/30 text-text-muted hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300 hover:scale-105 hover:shadow-lg relative overflow-hidden"
                           aria-label={`Ver código de ${project.title} en GitHub`}
                         >
                           <span className="absolute inset-0 bg-accent/5 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />

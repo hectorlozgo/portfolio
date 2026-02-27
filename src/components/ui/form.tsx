@@ -19,7 +19,7 @@ const charCounter = (current: number, max: number) => `${current}/${max}`
 const getInputBorderClass = (error?: string, isValid?: boolean) => {
   if (error) return 'border-red-500 focus:ring-red-500'
   if (isValid) return 'border-green-500 focus:ring-green-500'
-  return 'border-slate-700/50 focus:ring-cyan-500'
+  return 'border-accent/30 focus:ring-accent'
 }
 
 const getCounterClass = (current: number, max: number, isValid?: boolean) => {
@@ -40,7 +40,7 @@ export const FormContact = ({
   isFormIncomplete
 }: FormProps) => {
   const inputClass = (error?: string, isValid?: boolean) => `
-    w-full px-4 py-3 rounded-lg border bg-slate-800/50 text-slate-300 
+    w-full px-4 py-3 rounded-lg border bg-secondary/50 text-text-main 
     focus:outline-none focus:ring-2 transition-all duration-300
     ${getInputBorderClass(error, isValid)}
   `
@@ -49,8 +49,12 @@ export const FormContact = ({
   return (
     <form onSubmit={onSubmit} className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="sr-only: Nombre o Empresa">
+        <div>
+          <label htmlFor="name" className="sr-only">
+            Nombre o Empresa
+          </label>
           <input
+            id="name"
             type="text"
             name="name"
             placeholder="Nombre o Empresa"
@@ -61,7 +65,11 @@ export const FormContact = ({
           {errors.name && <p className="mt-1 text-sm text-red-500">{errors.name}</p>}
         </div>
         <div>
+          <label htmlFor="email" className="sr-only">
+            Email de contacto
+          </label>
           <input
+            id="email"
             type="email"
             name="email"
             placeholder="Email de contacto"
@@ -74,7 +82,11 @@ export const FormContact = ({
       </div>
 
       <div>
+        <label htmlFor="subject" className="sr-only">
+          Asunto del mensaje
+        </label>
         <input
+          id="subject"
           type="text"
           name="subject"
           placeholder="Asunto del mensaje"
@@ -97,7 +109,11 @@ export const FormContact = ({
             {charCounter(formData.message.length, MAX_MESSAGE_LENGTH)}
           </span>
         </div>
+        <label htmlFor="message" className="sr-only">
+          Mensaje
+        </label>
         <textarea
+          id="message"
           name="message"
           placeholder={'Mensaje'}
           rows={6}

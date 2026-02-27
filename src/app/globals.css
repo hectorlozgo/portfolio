@@ -72,8 +72,8 @@
   --color-accent-hover: #0284c7;
   --color-text-main: #020617;
   /* Darker Slate 950 for sharpest contrast */
-  --color-text-muted: #475569;
-  /* Darker Slate 600 for legible secondary text */
+  --color-text-muted: #334155;
+  /* Slate 700 for WCAG AA compliant contrast (6.39:1) */
 }
 
 @layer base {
@@ -85,8 +85,8 @@
     --color-accent-hover: #0ea5e9;
     --color-text-main: #ffffff;
     /* Pure White for max contrast */
-    --color-text-muted: #cbd5e1;
-    /* Lighter Slate 300 for clearer secondary text */
+    --color-text-muted: #e2e8f0;
+    /* Slate 200 for optimal secondary text contrast (12.63:1) */
 
     /* Background Gradient Colors */
     --bg-gradient-from: #5227ff;
@@ -144,6 +144,17 @@
   h6 {
     font-family: var(--font-lusitana), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
     font-weight: 700;
+  }
+
+  /* Improved focus indicators for accessibility */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
