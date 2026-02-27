@@ -1,9 +1,15 @@
-import Link from 'next/link'
+'use client'
 import Image from 'next/image'
-import Socials from '@/components/ui/socials'
 import DownloadResume from '@/components/ui/download-resume'
 
 export default function Hero() {
+  const handleScrollTo = (sectionId: string) => {
+    const section = document.getElementById(sectionId)
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <section
       id="home"
@@ -15,8 +21,11 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
         <div className="relative flex flex-col items-center">
-          <div className="relative w-38 h-38 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 bg-linear-to-tr from-cyan-500 to-blue-600 rounded-full mb-6 flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-500 overflow-hidden shrink-0">
-            <Link href={'#about'} className="relative block w-full h-full">
+          <div className="relative w-38 h-38 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-60 lg:h-60 bg-linear-to-tr from-cyan-500 to-blue-600 rounded-full mb-6 flex items-center justify-center shadow-lg shadow-cyan-500/30 transition-transform duration-500 overflow-hidden shrink-0">
+            <button
+              onClick={() => handleScrollTo('about')}
+              className="relative block w-full h-full cursor-pointer"
+            >
               <Image
                 src="/images/avatar.webp"
                 alt="Héctor Lozano - Full Stack Developer"
@@ -26,7 +35,7 @@ export default function Hero() {
                 sizes="(max-width: 640px) 152px, (max-width: 768px) 192px, (max-width: 1024px) 224px, 256px"
                 className="object-cover w-full h-full rounded-full"
               />
-            </Link>
+            </button>
           </div>
 
           <div className="flex justify-center w-full">
@@ -49,7 +58,7 @@ export default function Hero() {
 
           {/* Tech Stack Pills */}
           <div className="flex flex-wrap gap-3 font-mono">
-            {['React', 'Node.js', 'TypeScript', 'Next.js', 'Tailwind'].map((tech) => (
+            {['React', 'Next.js', 'TailwindCSS', 'TypeScript', 'Node.js'].map((tech) => (
               <span
                 key={tech}
                 className="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700/50 text-slate-300 text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-400 transition-all duration-300"
@@ -58,30 +67,29 @@ export default function Hero() {
               </span>
             ))}
           </div>
+        </div>
 
-          {/* CTA */}
-          <div className="pt-6">
-            <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-2xl mx-auto mt-4 opacity-90">
-              ¿Tienes un proyecto en mente, buscas un nuevo colaborador o quieres impulsar tu
-              negocio?
-            </p>
-            <div className="flex flex-wrap gap-4 pt-4">
-              <Link
-                href="#projects"
-                className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
-              >
-                Ver Proyectos
-              </Link>
-              <Link
-                href="#contact"
-                className="inline-flex items-center px-6 py-3 border border-slate-600 text-base font-medium rounded-2xl text-text-muted bg-transparent transition-all duration-300 hover:bg-secondary hover:text-text-main"
-              >
-                Contactar
-              </Link>
-            </div>
-          </div>
-          <div className="flex items-center pt-8">
-            <Socials />
+        {/* CTA */}
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-fade-in-up text-center">
+          <h2 className="flex justify-center pb-4 mx-auto text-text-muted text-sm md:text-base lg:text-lg xl:text-xl mt-4">
+            ¿Tienes un proyecto en mente o quieres impulsar tu negocio?
+          </h2>
+          <p className="text-text-muted text-sm md:text-base lg:text-lg mb-6 max-w-2xl mx-auto">
+            Descubre mis proyectos destacados o envíame un mensaje.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 pt-4">
+            <button
+              onClick={() => handleScrollTo('projects')}
+              className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
+            >
+              Ver Proyectos
+            </button>
+            <button
+              onClick={() => handleScrollTo('contact')}
+              className="inline-flex items-center px-6 py-3 border border-slate-600 text-base font-medium rounded-2xl text-text-muted bg-transparent transition-all duration-300 hover:bg-secondary hover:text-text-main"
+            >
+              Contactar
+            </button>
           </div>
         </div>
       </div>
