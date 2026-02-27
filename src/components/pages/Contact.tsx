@@ -1,27 +1,98 @@
 'use client'
-import { ChangeEvent, SubmitEvent, useState } from 'react'
+import { ChangeEvent, SubmitEvent, useState, useEffect, useRef } from 'react'
 import { ContactFormData, contactSchema, contactInitialData } from '@/schemas/contact'
 import { formatZodErrors } from '@/lib/utils'
 import { FormContact } from '../ui/form'
 
 export default function Contact() {
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({})
+  const [validFields, setValidFields] = useState<Partial<Record<keyof ContactFormData, boolean>>>(
+    {}
+  )
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [rateLimitError, setRateLimitError] = useState<string | null>(null)
 
   const [formData, setFormData] = useState<ContactFormData>(contactInitialData)
+  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null)
 
   const isFormIncomplete = Object.values(formData).some((value) => !value.trim())
 
+  // Validar el MX del dominio
+  const validateEmailMX = async (email: string) => {
+    const domain = email.split('@')[1]
+    if (!domain) return
+
+    try {
+      const response = await fetch(`/api/check-mx?domain=${encodeURIComponent(domain)}`)
+      const data = await response.json()
+
+      setValidFields((prev) => ({ ...prev, email: data.valid }))
+
+      if (!data.valid) {
+        setErrors((prev) => ({
+          ...prev,
+          email: 'El dominio del email no es válido o no puede recibir correos'
+        }))
+      } else {
+        setErrors((prev) => ({ ...prev, email: undefined }))
+      }
+    } catch (error) {
+      console.error('Error al verificar MX:', error)
+    }
+  }
+
+  // Verificar MX del dominio con debounce
+  useEffect(() => {
+    const email = formData.email
+
+    if (!email.includes('@')) return
+
+    // Validar primero con el schema
+    const result = contactSchema.shape.email.safeParse(email)
+    if (!result.success) return
+
+    // Limpiar el timer anterior y crear uno nuevo
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current)
+    }
+
+    debounceTimerRef.current = setTimeout(() => validateEmailMX(email), 800)
+
+    return () => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current)
+      }
+    }
+  }, [formData.email])
+
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
+    const fieldName = name as keyof ContactFormData
     setFormData((prev) => ({ ...prev, [name]: value }))
 
-    // Limpiar error del campo cuando el usuario empiece a escribir
-    if (errors[name as keyof ContactFormData]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }))
+    // Validar campo individual (validaciones síncronas)
+    const fieldSchema = contactSchema.shape[fieldName]
+    const result = fieldSchema.safeParse(value)
+
+    if (result.success) {
+      // Campo válido según el schema
+      // Para email, la validación de MX se hace en el useEffect con debounce
+      if (fieldName !== 'email') {
+        setValidFields((prev) => ({ ...prev, [fieldName]: true }))
+      }
+      setErrors((prev) => ({ ...prev, [fieldName]: undefined }))
+    } else {
+      // Campo inválido
+      setValidFields((prev) => ({ ...prev, [fieldName]: false }))
+      if (value.trim()) {
+        // Solo mostrar error si hay contenido
+        setErrors((prev) => ({ ...prev, [fieldName]: result.error.issues[0]?.message }))
+      } else {
+        setErrors((prev) => ({ ...prev, [fieldName]: undefined }))
+      }
     }
+
     setSubmitSuccess(false)
     setRateLimitError(null)
   }
@@ -67,6 +138,7 @@ export default function Contact() {
 
       // Éxito: limpiar formulario y mostrar mensaje
       setFormData(contactInitialData)
+      setValidFields({})
       setSubmitSuccess(true)
     } catch (error) {
       console.error('Error al enviar el formulario:', error)
@@ -106,6 +178,7 @@ export default function Contact() {
             onChange={handleChange}
             formData={formData}
             errors={errors}
+            validFields={validFields}
             isSubmitting={isSubmitting}
             submitSuccess={submitSuccess}
             rateLimitError={rateLimitError}

@@ -7,6 +7,7 @@ interface FormProps {
   onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
   onSubmit: (e: SubmitEvent<HTMLFormElement>) => void
   errors: Record<string, string>
+  validFields: Partial<Record<keyof ContactFormData, boolean>>
   isSubmitting: boolean
   submitSuccess: boolean
   rateLimitError: string | null
@@ -15,20 +16,33 @@ interface FormProps {
 
 const charCounter = (current: number, max: number) => `${current}/${max}`
 
+const getInputBorderClass = (error?: string, isValid?: boolean) => {
+  if (error) return 'border-red-500 focus:ring-red-500'
+  if (isValid) return 'border-green-500 focus:ring-green-500'
+  return 'border-slate-700/50 focus:ring-cyan-500'
+}
+
+const getCounterClass = (current: number, max: number, isValid?: boolean) => {
+  if (current > max) return 'text-red-700'
+  if (isValid) return 'text-green-500 font-semibold'
+  return 'text-text-muted'
+}
+
 export const FormContact = ({
   formData,
   onChange,
   onSubmit,
   errors,
+  validFields,
   isSubmitting,
   submitSuccess,
   rateLimitError,
   isFormIncomplete
 }: FormProps) => {
-  const inputClass = (error?: string) => `
+  const inputClass = (error?: string, isValid?: boolean) => `
     w-full px-4 py-3 rounded-lg border bg-slate-800/50 text-slate-300 
     focus:outline-none focus:ring-2 transition-all duration-300
-    ${error ? 'border-red-500 focus:ring-red-500' : 'border-slate-700/50 focus:ring-cyan-500'}
+    ${getInputBorderClass(error, isValid)}
   `
   const MAX_MESSAGE_LENGTH = 2500
 
@@ -42,11 +56,10 @@ export const FormContact = ({
             placeholder="Nombre o Empresa"
             value={formData.name}
             onChange={onChange}
-            className={inputClass(errors.name)}
+            className={inputClass(errors.name, validFields.name)}
           />
           {errors.name && <p className="mt-1 text-sm text-red-500">{errors.name}</p>}
         </div>
-
         <div>
           <input
             type="email"
@@ -54,7 +67,7 @@ export const FormContact = ({
             placeholder="Email de contacto"
             value={formData.email}
             onChange={onChange}
-            className={inputClass(errors.email)}
+            className={inputClass(errors.email, validFields.email)}
           />
           {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email}</p>}
         </div>
@@ -67,7 +80,7 @@ export const FormContact = ({
           placeholder="Asunto del mensaje"
           value={formData.subject}
           onChange={onChange}
-          className={inputClass(errors.subject)}
+          className={inputClass(errors.subject, validFields.subject)}
         />
         {errors.subject && <p className="mt-1 text-sm text-red-500">{errors.subject}</p>}
       </div>
@@ -75,7 +88,11 @@ export const FormContact = ({
       <div>
         <div className="flex justify-end mb-1">
           <span
-            className={`text-sm ${formData.message.length > MAX_MESSAGE_LENGTH ? 'text-red-700' : 'text-text-muted'}`}
+            className={`text-sm transition-colors duration-300 ${getCounterClass(
+              formData.message.length,
+              MAX_MESSAGE_LENGTH,
+              validFields.message
+            )}`}
           >
             {charCounter(formData.message.length, MAX_MESSAGE_LENGTH)}
           </span>
