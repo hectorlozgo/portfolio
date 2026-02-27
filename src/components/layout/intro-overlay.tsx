@@ -19,17 +19,24 @@ export default function IntroOverlay() {
     if (dismissedRef.current) return
     dismissedRef.current = true
     setIsExiting(true)
-    document.body.style.overflow = ''
+    // NO restaurar el overflow aquí - mantener bloqueado durante la animación
   }, [])
 
   const handleTransitionEnd = useCallback(() => {
     if (isExiting) {
       setIsVisible(false)
-      setTimeout(() => {
-        const sectionId = window.location.hash.slice(1) || 'home'
-        const targetSection = document.getElementById(sectionId) || document.getElementById('home')
+      // Restaurar overflow solo cuando la animación termine
+      document.body.style.overflow = ''
 
-        targetSection?.scrollIntoView({ behavior: 'smooth' })
+      // Forzar scroll al inicio antes de navegar
+      window.scrollTo(0, 0)
+
+      setTimeout(() => {
+        // Siempre ir al Hero primero
+        const heroSection = document.getElementById('home')
+        if (heroSection) {
+          heroSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
       }, 50)
     }
   }, [isExiting])
@@ -41,6 +48,13 @@ export default function IntroOverlay() {
     document.body.style.overflow = 'hidden'
 
     const handleWheel = (e: WheelEvent) => {
+      e.preventDefault() // Prevenir scroll del navegador
+
+      // Mantener la página en el tope siempre
+      if (window.scrollY !== 0) {
+        window.scrollTo(0, 0)
+      }
+
       const now = Date.now()
       const scrollData = scrollDataRef.current
       const timeDiff = now - scrollData.lastTime
@@ -85,13 +99,22 @@ export default function IntroOverlay() {
       }
     }
 
+    // Prevenir scroll con el teclado durante el overlay
+    const preventScroll = (e: Event) => {
+      if (window.scrollY !== 0) {
+        e.preventDefault()
+        window.scrollTo(0, 0)
+      }
+    }
+
     // Esperar 1.5s antes de activar los listeners
     const timeoutId = setTimeout(() => {
       if (!dismissedRef.current) {
-        window.addEventListener('wheel', handleWheel, { passive: true })
+        window.addEventListener('wheel', handleWheel, { passive: false }) // passive: false para permitir preventDefault
         window.addEventListener('keydown', handleKeyDown)
         window.addEventListener('touchstart', handleTouchStart, { passive: true })
         window.addEventListener('touchmove', handleTouchMove, { passive: true })
+        window.addEventListener('scroll', preventScroll, { passive: false })
       }
     }, 1500)
 
@@ -101,7 +124,11 @@ export default function IntroOverlay() {
       window.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('touchstart', handleTouchStart)
       window.removeEventListener('touchmove', handleTouchMove)
-      document.body.style.overflow = ''
+      window.removeEventListener('scroll', preventScroll)
+      // Solo quitar overflow: hidden cuando el componente se desmonte completamente
+      if (!isVisible) {
+        document.body.style.overflow = ''
+      }
     }
   }, [dismiss, isVisible])
 
