@@ -75,7 +75,8 @@ export const PROJECTS = [
     image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771528130/sft_r5ktdf.png',
     link: 'https://github.com/hectorlozgo',
     demo: 'https://sergiofuentes-trainer.vercel.app',
-    technologies: ['Next.js', 'TypeScript', 'TailwindCSS', 'Sanity CMS']
+    technologies: ['Next.js', 'TypeScript', 'TailwindCSS', 'Sanity CMS'],
+    production: true
   },
   {
     title: 'Flowkan',
@@ -84,17 +85,19 @@ export const PROJECTS = [
     image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771708268/flowkan_c5u1rc.png',
     link: 'https://github.com/Flowkan/flowkan',
     demo: '',
-    technologies: ['API REST', 'React', 'Express', 'PostgreSQL', 'Docker', 'Sentry', 'RabbitMQ']
+    technologies: ['API REST', 'React', 'Express', 'PostgreSQL', 'Docker', 'Sentry', 'RabbitMQ'],
+    production: false
   },
-  {
-    title: 'Susnails Lis',
-    description:
-      'Manicura y pedicura profesional a domicilio. Porque para lucir unas uñas perfectas no hay que salir de casa.',
-    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771718590/susnails_g2taca.png',
-    link: '',
-    demo: '',
-    technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux']
-  },
+  // {
+  //   title: 'Susnails Lis',
+  //   description:
+  //     'Manicura y pedicura profesional a domicilio. Porque para lucir unas uñas perfectas no hay que salir de casa.',
+  //   image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771718590/susnails_g2taca.png',
+  //   link: '',
+  //   demo: '',
+  //   technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux'],
+  //   production: false
+  // },
   {
     title: 'Boilerplate MonoRepo',
     description:
@@ -103,7 +106,8 @@ export const PROJECTS = [
       'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771714305/monorepo-starter_1_xpuum8.png',
     link: 'https://github.com/hectorlozgo/monorepo-starter',
     demo: '',
-    technologies: ['Node.js', 'Express', 'React', 'TypeScript', 'Docker', 'Commitlint']
+    technologies: ['Node.js', 'Express', 'React', 'TypeScript', 'Docker', 'Commitlint'],
+    production: false
   },
   {
     title: 'Nodepop',
@@ -112,6 +116,7 @@ export const PROJECTS = [
     image: 'https://picsum.photos/600/400?text=Nodepop',
     link: 'https://github.com/hectorlozgo',
     demo: '',
-    technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux']
+    technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux'],
+    production: false
   }
 ]

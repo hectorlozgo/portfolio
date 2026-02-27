@@ -2,7 +2,8 @@
 import { ChangeEvent, SubmitEvent, useState, useEffect, useRef } from 'react'
 import { ContactFormData, contactSchema, contactInitialData } from '@/schemas/contact'
 import { formatZodErrors } from '@/lib/utils'
-import { FormContact } from '../ui/form'
+import { FormContact } from '@/components/ui/form'
+import Socials from '@/components/ui/socials'
 
 export default function Contact() {
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({})
@@ -184,6 +185,19 @@ export default function Contact() {
             rateLimitError={rateLimitError}
             isFormIncomplete={isFormIncomplete}
           />
+        </div>
+
+        <div className="mt-16 text-center animate-fade-in-up">
+          <h3 className="text-xl sm:text-xl md:text-2xl lg:text-3xl mb-4">
+            ¿Listo para llevar tu proyecto al siguiente nivel?
+          </h3>
+          <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-2xl mx-auto mt-2 opacity-90">
+            Estoy aquí para ayudarte a transformar tus ideas en realidad. <br />
+            <span>¡Hablemos de tu próximo proyecto!</span>
+          </p>
+          <span className="pt-8 flex justify-center">
+            <Socials />
+          </span>
         </div>
       </div>
     </section>

@@ -166,19 +166,21 @@ export default function Projects() {
                         </a>
 
                         {/* Demo Button */}
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group/btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl bg-accent hover:bg-accent-hover text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-accent/50 relative overflow-hidden"
-                          aria-label={`Ver demo de ${project.title}`}
-                        >
-                          <span className="absolute inset-0 bg-white/20 translate-x-full group-hover/btn:translate-x-0 transition-transform duration-300" />
-                          <span className="relative z-10 group-hover/btn:rotate-12 transition-transform duration-300">
-                            <ExternalLink width={16} />
-                          </span>
-                          <span className="relative z-10">Demo</span>
-                        </a>
+                        {project.production && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl bg-accent hover:bg-accent-hover text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-accent/50 relative overflow-hidden"
+                            aria-label={`Ver demo de ${project.title}`}
+                          >
+                            <span className="absolute inset-0 bg-white/20 translate-x-full group-hover/btn:translate-x-0 transition-transform duration-300" />
+                            <span className="relative z-10 group-hover/btn:rotate-12 transition-transform duration-300">
+                              <ExternalLink width={16} />
+                            </span>
+                            <span className="relative z-10">Demo</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -207,6 +209,24 @@ export default function Projects() {
               </span>
             </button>
           </div>
+        </div>
+
+        <div className="mt-16 text-center animate-fade-in-up">
+          <h3 className="flex justify-center pb-4 mx-auto text-text-muted text-sm md:text-base lg:text-lg mt-4">
+            ¿Quieres ver más?
+          </h3>
+          <p className="text-text-muted text-sm md:text-base lg:text-lg mb-6 max-w-2xl mx-auto">
+            Visita mi perfil de GitHub para explorar más proyectos y colaboraciones.
+          </p>
+          <a
+            href="https://github.com/hectorlozgo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-6 py-3 text-sm font-semibold rounded-xl bg-accent hover:bg-accent-hover text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-accent/50"
+            aria-label="Ver más proyectos en GitHub"
+          >
+            Ver más proyectos
+          </a>
         </div>
       </div>
     </section>
