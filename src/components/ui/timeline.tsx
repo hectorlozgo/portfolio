@@ -9,7 +9,7 @@ export default function Timeline() {
           {/* Punto */}
           <Badge className="w-4 h-4 rounded-full bg-accent absolute -left-8.5 top-4.5" />
 
-          <h4 className="text-lg text-accent font-extrabold pt-2.5">{item.year}</h4>
+          <h3 className="text-lg text-accent font-extrabold pt-2.5">{item.year}</h3>
           <p className="text-md max-w-lg leading-relaxed">{item.text}</p>
         </div>
       ))}

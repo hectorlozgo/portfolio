@@ -8,9 +8,9 @@ export const Logo = () => {
       <TooltipTrigger>
         <Link href="/" className="flex items-center gap-2 text-2xl font-bold text-text-main">
           <Code className="text-accent" width={32} />
-          <h1>
+          <h4>
             hectorlozgo.<span className="text-accent">dev</span>
-          </h1>
+          </h4>
         </Link>
       </TooltipTrigger>
       <TooltipContent side="right">

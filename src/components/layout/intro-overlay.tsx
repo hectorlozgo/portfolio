@@ -145,7 +145,9 @@ export default function IntroOverlay() {
     >
       {/* Main content */}
       <div className="text-center space-y-6 p-4 animate-intro-content">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Héctor Lozano</h1>
+        <p className="font-serif text-4xl md:text-6xl font-bold leading-tight tracking-tight">
+          Héctor Lozano
+        </p>
         <div
           className="h-1 w-20 bg-cyan-500 mx-auto rounded-full animate-intro-line"
           style={{ transformOrigin: 'left' }}
