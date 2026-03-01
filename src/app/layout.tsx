@@ -22,43 +22,49 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Héctor Lozano - Full Stack Developer',
+    default: 'Héctor Lozano - Desarrollador Full Stack React, Node.js',
     template: '%s | Héctor Lozano'
   },
   description:
-    'Portfolio de Héctor Lozano, desarrollador full stack con experiencia en creación de aplicaciones web responsivas utilizando tecnologías como TypeScript, React, Tailwind CSS, Next.js, Node.js, MongoDB, PostgreSQL, entre otras.',
+    'Desarrollador Full Stack con experiencia en creación de aplicaciones web responsivas con TypeScript, MERN y PERN.',
   keywords: [
     'Héctor Lozano',
+    'Hector Lozano',
+    'Full Stack Developer',
     'Portfolio',
     'Desarrollo Frontend',
+    'Desarrollo Web',
     'Desarrollo Backend',
     'Desarrollador Full Stack',
     'Desarrollo de Software',
-    'Desarrollo de Aplicaciones',
     'Desarrollo de Sitios Web',
     'Desarrollo de Aplicaciones Web',
-    'Desarrollo de Aplicaciones Móviles',
-    'JavaScript',
-    'TypeScript',
-    'React',
-    'Next.js',
-    'Node.js',
-    'Desarrollo Web',
     'MERN Stack',
     'PERN Stack',
-    'Programación',
-    'Tecnologías Web',
+    'JavaScript',
+    'TypeScript',
+    'Python',
+    'Node.js',
+    'HTML',
+    'CSS',
+    'TailwindCSS',
+    'React',
+    'Next.js',
     'Redux',
+    'Zustand',
     'GraphQL',
     'REST API',
     'MongoDB',
     'PostgreSQL',
+    'ORM Prisma',
     'Express.js',
-    'CSS',
-    'HTML',
     'Git',
     'Vercel',
-    'Docker'
+    'Docker',
+    'AWS',
+    'SEO',
+    'Desarrollo Agile',
+    'Optimización de Rendimiento'
   ],
   authors: [{ name: 'Héctor Lozano', url: siteUrl }],
   creator: 'Héctor Lozano',
@@ -83,9 +89,9 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: 'Héctor Lozano - Full Stack Developer',
+    title: 'Héctor Lozano - Desarrollador Full Stack React, Node.js',
     description:
-      'Desarrollador full stack con experiencia en creación de aplicaciones web responsivas usando tecnologías modernas como TypeScript, React, Tailwind CSS, Next.js, Node.js, MongoDB, PostgreSQL, entre otras.',
+      'Desarrollador Full Stack con experiencia en creación de aplicaciones web responsivas con TypeScript, MERN y PERN.',
     url: siteUrl,
     siteName: 'Héctor Lozano - Portfolio',
     images: [
@@ -93,7 +99,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/images/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'Héctor Lozano - Full Stack Developer Portfolio'
+        alt: 'Héctor Lozano - Desarrollador Full Stack React, Node.js'
       }
     ],
     locale: 'es_ES',
@@ -101,9 +107,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Héctor Lozano - Full Stack Developer',
+    title: 'Héctor Lozano - Desarrollador Full Stack React, Node.js',
     description:
-      'Desarrollador full stack con experiencia en creación de aplicaciones web responsivas usando tecnologías modernas como TypeScript, React, Tailwind CSS, Next.js, Node.js, MongoDB, PostgreSQL, entre otras.',
+      'Desarrollador Full Stack con experiencia en creación de aplicaciones web responsivas con TypeScript, MERN y PERN.',
     images: [`${siteUrl}/images/og-image.png`],
     creator: '@hectorlozgo'
   },
