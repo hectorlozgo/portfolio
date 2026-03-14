@@ -88,16 +88,16 @@ export const PROJECTS = [
     technologies: ['API REST', 'React', 'Express', 'PostgreSQL', 'Docker', 'Sentry', 'RabbitMQ'],
     production: false
   },
-  // {
-  //   title: 'Susnails Lis',
-  //   description:
-  //     'Manicura y pedicura profesional a domicilio. Porque para lucir unas uñas perfectas no hay que salir de casa.',
-  //   image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771718590/susnails_g2taca.png',
-  //   link: '',
-  //   demo: '',
-  //   technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux'],
-  //   production: false
-  // },
+  {
+    title: 'Dashboard SusNails',
+    description:
+      'Dashboard de gestión de citas, para servicios de manicura profesional a domicilio. Porque para lucir unas uñas perfectas no hay que salir de casa.',
+    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1773446599/dashboard_iuhjjt.png',
+    link: 'https://github.com/hectorlozgo',
+    demo: '',
+    technologies: ['Next.js', 'TypeScript', 'TailwindCSS', 'TanStack Query', 'Oauth2.0'],
+    production: false
+  },
   {
     title: 'Boilerplate MonoRepo',
     description:
@@ -114,7 +114,7 @@ export const PROJECTS = [
     description:
       'SPA de tipo e-commerce para la venta de productos, con funcionalidades de búsqueda, filtrado, autenticación y gestión de usuarios.',
     image: 'https://picsum.photos/600/400?text=Nodepop',
-    link: 'https://github.com/hectorlozgo',
+    link: 'https://github.com/hectorlozgo/nodepop-react-redux',
     demo: '',
     technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux'],
     production: false
