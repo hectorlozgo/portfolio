@@ -95,7 +95,14 @@ export const PROJECTS = [
     image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1773446599/dashboard_iuhjjt.png',
     link: 'https://github.com/hectorlozgo',
     demo: '',
-    technologies: ['Next.js', 'TypeScript', 'TailwindCSS', 'TanStack Query', 'Oauth2.0'],
+    technologies: [
+      'Next.js',
+      'TypeScript',
+      'TailwindCSS',
+      'TanStack Query',
+      'PostgreSQL',
+      'Docker'
+    ],
     production: false
   },
   {
