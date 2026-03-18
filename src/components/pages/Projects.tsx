@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Pagination, EffectCoverflow } from 'swiper/modules'
 import type { Swiper as SwiperType } from 'swiper'
-import { ExternalLink, Github, ArrowLeft, ArrowRight } from '@/icons'
+import { ExternalLink, Github, ArrowLeft, ArrowRight, ArrowDown } from '@/icons'
 import { PROJECTS } from '@/app/constants'
 
 import 'swiper/css'
@@ -14,6 +14,16 @@ import 'swiper/css/effect-coverflow'
 
 export default function Projects() {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null)
+  const [showSolutions, setShowSolutions] = useState<number | null>(null)
+  const [showMoreTechnologies, setShowMoreTechnologies] = useState<number | null>(null)
+
+  const toggleSolutions = (index: number) => {
+    setShowSolutions((prevIndex) => (prevIndex === index ? null : index))
+  }
+
+  const toggleMoreTechnologies = (index: number) => {
+    setShowMoreTechnologies((prevIndex) => (prevIndex === index ? null : index))
+  }
 
   return (
     <section
@@ -128,6 +138,31 @@ export default function Projects() {
                         {project.description}
                       </p>
 
+                      {/* Solutions */}
+                      {project.solutions && (
+                        <div className="mb-5">
+                          <h4
+                            className="text-sm font-semibold text-accent mb-2 cursor-pointer"
+                            onClick={() => toggleSolutions(index)}
+                          >
+                            {showSolutions === index ? (
+                              <span className="flex items-center gap-1">
+                                <ArrowLeft /> Ocultar soluciones
+                              </span>
+                            ) : (
+                              <span className="flex items-center gap-1">
+                                Soluciones implementadas <ArrowDown />
+                              </span>
+                            )}
+                          </h4>
+                          {showSolutions === index && (
+                            <p className="text-sm text-text-muted leading-relaxed">
+                              {project.solutions}
+                            </p>
+                          )}
+                        </div>
+                      )}
+
                       {/* Technologies */}
                       <div className="mb-5">
                         <div className="flex flex-wrap gap-2">
@@ -140,10 +175,28 @@ export default function Projects() {
                               {tech}
                             </span>
                           ))}
+                          {/* si hay mas tecnologias mostrar al hacer click */}
+                          {showMoreTechnologies === index && (
+                            <div className="flex flex-wrap gap-2">
+                              {project.technologies.slice(4).map((tech, techIndex) => (
+                                <span
+                                  key={techIndex}
+                                  className="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20 hover:bg-accent hover:text-white hover:scale-105 transition-all duration-300 cursor-default shadow-sm"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                           {project.technologies.length > 4 && (
-                            <span className="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20 shadow-sm">
-                              +{project.technologies.length - 4}
-                            </span>
+                            <button
+                              onClick={() => toggleMoreTechnologies(index)}
+                              className="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20 hover:bg-accent hover:text-white hover:scale-105 transition-all duration-300 cursor-pointer shadow-sm"
+                            >
+                              {showMoreTechnologies === index
+                                ? `Volver a ocultar ${project.technologies.length - 4}`
+                                : `+ ${project.technologies.length - 4}`}
+                            </button>
                           )}
                         </div>
                       </div>

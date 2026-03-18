@@ -10,7 +10,8 @@ export default function Timeline() {
           <Badge className="w-4 h-4 rounded-full bg-accent absolute -left-8.5 top-4.5" />
 
           <h3 className="text-lg text-accent font-extrabold pt-2.5">{item.year}</h3>
-          <p className="text-md max-w-lg leading-relaxed">{item.text}</p>
+          <p className="text-lg max-w-lg leading-relaxed">{item.text}</p>
+          {item.description && <p className="text-md text-text-muted mt-2">- {item.description}</p>}
         </div>
       ))}
     </div>

@@ -32,18 +32,28 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div className="space-y-10">
-              <h3 className="pt-16 text-lg font-bold">
+              <h3 className="pt-16 text-xl md:text-2xl font-bold">
                 Desarrollador apasionado por crear soluciones digitales
               </h3>
               <p className="text-md max-w-xl leading-relaxed">
-                Experiencia en desarrollo web, me he enfocado en crear aplicaciones modernas y
-                escalables. Mi enfoque combina la excelencia técnica con un diseño centrado en el
-                usuario.
+                Especializado en el desarrollo de soluciones digitales de alto impacto, mi enfoque
+                se centra en la convergencia entre la{' '}
+                <span className="font-bold">robustez técnica</span> y una{' '}
+                <span className="font-bold">experiencia de usuario intuitiva</span>. No solo
+                construyo aplicaciones; diseño herramientas escalables que optimizan procesos y
+                potencian el crecimiento de cada proyecto.
               </p>
               <p className="text-md max-w-xl leading-relaxed">
-                Me encanta enfrentar nuevos desafíos y mantenerme actualizado con las últimas
-                tecnologías del ecosistema tecnológico. Cuando no estoy programando, probablemente
-                me encuentres aprendiendo sobre arquitectura de software o refactorizando código.
+                Mi metodología de trabajo prioriza el código limpio y arquitecturas sostenibles,
+                garantizando que cada línea de software sea una inversión a largo plazo. Me motiva
+                la resolución de desafíos complejos y la evolución constante dentro de un ecosistema
+                tecnológico en perpetua transformación.
+              </p>
+              <p className="text-md max-w-xl leading-relaxed">
+                Actualmente me encuentro abierto a nuevas oportunidades laborales y colaboraciones
+                que me permitan seguir creciendo profesionalmente y aportar valor a proyectos
+                innovadores con impacto real. Si estás buscando un desarrollador comprometido, con
+                una visión estratégica y pasión por la excelencia técnica, no dudes en contactarme.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-4">
