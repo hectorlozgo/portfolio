@@ -28,21 +28,21 @@ export const SOCIALS_ITEMS = [
 export const TIMELINE = [
   {
     year: new Date().getFullYear().toString(),
-    text: 'Desarrollador Web Freelance especializado en Soluciones de Negocio.',
+    text: 'Desarrollador Full Stack freelance',
     description:
-      'Lidero la digitalización de servicios profesionales (fitness, estética y retail) mediante el desarrollo de landing pages de alta conversión y plataformas personalizadas que optimizan la captación de clientes.'
+      'Entrego webs y paneles a medida para clientes de fitness, estética y retail: landing pages orientadas a conversión, CMS para autonomía del cliente y dashboards de gestión operativa.'
   },
   {
     year: '2025',
-    text: 'Especialización Senior en Ecosistema Full Stack Moderno.',
+    text: 'Profundización Full Stack (React, Node, cloud)',
     description:
-      'Perfeccioné la arquitectura de aplicaciones escalables utilizando TypeScript, React y Node.js. Implementé flujos de trabajo avanzados con Docker, despliegues en AWS, microservicios con RabbitMQ y gestión de bases de datos relacionales y NoSQL.'
+      'Profundicé en TypeScript, React y Node.js con foco en arquitectura escalable: Docker, despliegues en AWS, colas con RabbitMQ, PostgreSQL/MongoDB y monitoreo con Sentry en proyectos reales de equipo.'
   },
   {
     year: '2022',
-    text: 'Inmersión en Desarrollo Full Stack y Fundamentos de Ingeniería.',
+    text: 'Formación intensiva Full Stack',
     description:
-      'Inicié mi trayectoria técnica dominando los pilares del desarrollo web. Este periodo marcó la transición hacia la resolución de problemas complejos mediante código, sentando las bases de mi lógica de programación actual.'
+      'Bases sólidas de ingeniería web: JavaScript/TypeScript, APIs REST, bases de datos y buenas prácticas de colaboración con Git. Punto de partida de mi carrera como desarrollador.'
   }
 ]
 
@@ -71,37 +71,40 @@ export const SKILLS_TOOLS: SkillsKey[] = [
 
 export const PROJECTS = [
   {
+    title: 'Flowkan',
+    description:
+      'App de gestión de tareas en equipo (Kanban) con drag & drop, notificaciones en tiempo real y generación de tareas con IA.',
+    impact: 'Arquitectura Full Stack con colas, IA y monitoreo en un producto colaborativo.',
+    solutions:
+      'Frontend en React y backend en Express con PostgreSQL. Docker para entornos reproducibles, OpenRouter para IA generativa, RabbitMQ para colas asíncronas y Sentry para errores en producción.',
+    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771708268/flowkan_c5u1rc.png',
+    link: 'https://github.com/hectorlozgo/flowkan',
+    demo: '',
+    technologies: ['React', 'Express', 'PostgreSQL', 'Docker', 'RabbitMQ', 'Sentry'],
+    production: false
+  },
+  {
     title: 'Sergio Fuentes Trainer',
     description:
-      'Freelance Website para entrenador personal Sergio Fuentes, con información sobre servicios, testimonios y contacto.',
+      'Web profesional para entrenador personal: servicios, testimonios y captación de clientes, con CMS editable.',
+    impact: 'El cliente actualiza contenido sin depender de un desarrollador; web en producción.',
     solutions:
-      'Creación de una landing page personalizada con Next.js y TailwindCSS, optimizada para SEO y conversiones. Integración de Sanity CMS para gestión de contenido dinámico, permitiendo al cliente actualizar fácilmente servicios, testimonios y promociones sin necesidad de conocimientos técnicos.',
+      'Landing con Next.js y TailwindCSS, SEO y conversión. Sanity CMS para que el cliente gestione servicios, testimonios y promociones sin conocimientos técnicos.',
     image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771528130/sft_r5ktdf.png',
-    link: 'https://github.com/hectorlozgo',
+    link: '',
     demo: 'https://sergiofuentes-trainer.vercel.app',
     technologies: ['Next.js', 'TypeScript', 'TailwindCSS', 'Sanity CMS'],
     production: true
   },
   {
-    title: 'Flowkan',
-    description:
-      'Colaboración en equipo para el desarrollo de una aplicación de gestión de tareas con drag & drop, notificaciones en tiempo real y generación de tareas con IA.',
-    solutions:
-      'Implementación de una arquitectura Full Stack con React en el frontend y Express en el backend. Integración de PostgreSQL para almacenamiento de datos, Docker para contenedorización, Openrouter para modelos de IA generativa de tareas y RabbitMQ para gestión de colas de tareas. Implementación de Sentry para monitoreo de errores y optimización del rendimiento.',
-    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771708268/flowkan_c5u1rc.png',
-    link: 'https://github.com/Flowkan/flowkan',
-    demo: '',
-    technologies: ['API REST', 'React', 'Express', 'PostgreSQL', 'Docker', 'Sentry', 'RabbitMQ'],
-    production: false
-  },
-  {
     title: 'Dashboard SusNails',
     description:
-      'Dashboard de gestión de citas, para servicios de manicura profesional a domicilio. Porque para lucir unas uñas perfectas no hay que salir de casa.',
+      'Panel interno para gestionar citas, clientes y servicios de manicura a domicilio.',
+    impact: 'CRUD completo con auth y datos en tiempo casi real para operación diaria.',
     solutions:
-      'Desarrollo de un dashboard personalizado con Next.js y TailwindCSS, optimizado para la gestión eficiente de citas y clientes. Integración de PostgreSQL para almacenamiento de datos, Docker para contenedorización y TanStack Query para manejo eficiente del estado y sincronización con el backend. Implementación de autenticación segura y funcionalidades CRUD para la gestión de servicios, clientes y citas.',
+      'Dashboard con Next.js, PostgreSQL, Docker y TanStack Query para sincronizar estado con el backend. Autenticación segura y flujos CRUD de servicios, clientes y citas.',
     image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1773446599/dashboard_iuhjjt.png',
-    link: 'https://github.com/hectorlozgo',
+    link: '',
     demo: '',
     technologies: [
       'Next.js',
@@ -116,9 +119,10 @@ export const PROJECTS = [
   {
     title: 'Boilerplate MonoRepo',
     description:
-      'Template para proyectos Full Stack, con configuración inicial de tecnologías y herramientas comunes.',
+      'Starter Full Stack en monorepo para arrancar proyectos con la misma base de tooling y estructura.',
+    impact: 'Estandariza arranque de apps: menos setup, mismas convenciones de código y CI.',
     solutions:
-      'Creación de un boilerplate MonoRepo para proyectos Full Stack, con configuración inicial de tecnologías y herramientas comunes, facilitando el inicio rápido de nuevos proyectos y la estandarización de buenas prácticas.',
+      'Workspaces con Node.js, Express, React y TypeScript. Docker, Commitlint y configuración inicial para buenas prácticas desde el día uno.',
     image:
       'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771714305/monorepo-starter_1_xpuum8.png',
     link: 'https://github.com/hectorlozgo/monorepo-starter',
@@ -129,13 +133,15 @@ export const PROJECTS = [
   {
     title: 'Nodepop',
     description:
-      'SPA de tipo e-commerce para la venta de productos, con funcionalidades de búsqueda, filtrado, autenticación y gestión de usuarios.',
+      'SPA de anuncios tipo marketplace: búsqueda, filtros, autenticación y gestión de usuarios.',
+    impact: 'Proyecto formativo que consolida React, Redux y consumo de API REST.',
     solutions:
-      'Desarrollo de una SPA de e-commerce con React y Redux, integrando funcionalidades de búsqueda, filtrado, autenticación y gestión de usuarios. Implementación de Docker para contenedorización y TailwindCSS para un diseño responsivo y moderno.',
-    image: 'https://picsum.photos/600/400?text=Nodepop',
+      'Frontend con React y Redux Toolkit, autenticación, listados filtrables y Docker. Enfocado en patrones de estado y arquitectura de SPA.',
+    image:
+      'https://opengraph.githubassets.com/1/hectorlozgo/nodepop-react-redux',
     link: 'https://github.com/hectorlozgo/nodepop-react-redux',
     demo: '',
-    technologies: ['React', 'TailwindCSS', 'API REST', 'Docker', 'Redux'],
+    technologies: ['React', 'Redux', 'TailwindCSS', 'API REST', 'Docker'],
     production: false
   }
 ]

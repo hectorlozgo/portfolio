@@ -10,7 +10,7 @@ interface DownloadResumeProps extends React.AnchorHTMLAttributes<HTMLAnchorEleme
 export default function DownloadResume({
   pathFile = '/docs/cv.pdf',
   fileName = 'hectorlozgo-cv.pdf',
-  label = 'Resumen',
+  label = 'Descargar CV',
   className,
   ...props
 }: DownloadResumeProps) {
@@ -22,17 +22,17 @@ export default function DownloadResume({
             <a
               href={pathFile}
               download={fileName}
-              aria-label="Descargar Resumen"
+              aria-label="Descargar CV"
               className={`
                 inline-flex items-center gap-2 px-4 md:px-6 py-3 text-base font-semibold rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 ${className}`}
               {...props}
             >
-              <span className="hidden md:inline">{label}</span>
+              <span className="inline">{label}</span>
               <Download />
             </a>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
-            <p>Descargar CV</p>
+            <p>Descargar CV en PDF</p>
           </TooltipContent>
         </Tooltip>
       </div>

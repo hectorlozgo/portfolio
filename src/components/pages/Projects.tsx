@@ -3,14 +3,13 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Autoplay, Pagination, EffectCoverflow } from 'swiper/modules'
+import { Autoplay, Pagination } from 'swiper/modules'
 import type { Swiper as SwiperType } from 'swiper'
 import { ExternalLink, Github, ArrowLeft, ArrowRight, ArrowDown } from '@/icons'
 import { PROJECTS } from '@/app/constants'
 
 import 'swiper/css'
 import 'swiper/css/pagination'
-import 'swiper/css/effect-coverflow'
 
 export default function Projects() {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null)
@@ -32,7 +31,6 @@ export default function Projects() {
     >
       <div className="relative z-10 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Title with animated gradient */}
           <div className="text-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-3 md:mb-4">
               Mis{' '}
@@ -44,13 +42,13 @@ export default function Projects() {
               </span>
             </h2>
             <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4">
-              Explora algunos de mis proyectos donde transformo ideas en experiencias digitales.
+              Productos y piezas técnicas con el problema, el impacto y el stack a la vista.
             </p>
           </div>
 
           <div className="relative group/swiper">
             <Swiper
-              modules={[Autoplay, Pagination, EffectCoverflow]}
+              modules={[Autoplay, Pagination]}
               spaceBetween={20}
               slidesPerView={1}
               centeredSlides={false}
@@ -98,20 +96,15 @@ export default function Projects() {
                     className="group/card relative overflow-hidden h-full mt-2 flex flex-col rounded-2xl bg-secondary/40 backdrop-blur-md border border-accent/10 hover:border-accent/30 shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
-                    {/* Gradient Overlay Effect */}
                     <div className="absolute inset-0 bg-linear-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" />
 
-                    {/* Shine Effect */}
                     <div className="absolute inset-0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-700 pointer-events-none">
                       <div className="absolute top-0 -left-full w-1/2 h-full bg-linear-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover/card:animate-shine" />
                     </div>
 
-                    {/* Image Container */}
                     <div className="relative h-52 sm:h-56 md:h-60 lg:h-64 overflow-hidden rounded-t-2xl bg-secondary/50">
-                      {/* Dark Gradient Overlay */}
                       <div className="absolute inset-0 z-10 bg-linear-to-t from-secondary via-secondary/50 to-transparent opacity-10 group-hover/card:opacity-20 transition-opacity duration-500" />
 
-                      {/* Animated Border on Hover */}
                       <div className="absolute inset-0 z-20 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500">
                         <div className="absolute inset-0 border-2 border-accent/30 rounded-t-2xl" />
                       </div>
@@ -126,35 +119,39 @@ export default function Projects() {
                       />
                     </div>
 
-                    {/* Content */}
                     <div className="flex-1 flex flex-col p-5 md:p-6 lg:p-7">
-                      {/* Title */}
-                      <h3 className="text-xl sm:text-xl md:text-2xl font-bold text-text-main mb-3 line-clamp-1 group-hover/card:text-accent transition-colors duration-300">
+                      <h3 className="text-xl sm:text-xl md:text-2xl font-bold text-text-main mb-2 line-clamp-1 group-hover/card:text-accent transition-colors duration-300">
                         {project.title}
                       </h3>
 
-                      {/* Description */}
+                      {project.impact && (
+                        <p className="text-sm font-medium text-accent mb-3 leading-snug">
+                          {project.impact}
+                        </p>
+                      )}
+
                       <p className="text-sm sm:text-sm md:text-base text-text-muted mb-5 line-clamp-2 leading-relaxed grow">
                         {project.description}
                       </p>
 
-                      {/* Solutions */}
                       {project.solutions && (
                         <div className="mb-5">
-                          <h4
+                          <button
+                            type="button"
                             className="text-sm font-semibold text-accent mb-2 cursor-pointer"
                             onClick={() => toggleSolutions(index)}
+                            aria-expanded={showSolutions === index}
                           >
                             {showSolutions === index ? (
                               <span className="flex items-center gap-1">
-                                <ArrowLeft /> Ocultar soluciones
+                                <ArrowLeft /> Ocultar detalle técnico
                               </span>
                             ) : (
                               <span className="flex items-center gap-1">
-                                Soluciones implementadas <ArrowDown />
+                                Detalle técnico <ArrowDown />
                               </span>
                             )}
-                          </h4>
+                          </button>
                           {showSolutions === index && (
                             <p className="text-sm text-text-muted leading-relaxed">
                               {project.solutions}
@@ -163,7 +160,6 @@ export default function Projects() {
                         </div>
                       )}
 
-                      {/* Technologies */}
                       <div className="mb-5">
                         <div className="flex flex-wrap gap-2">
                           {project.technologies.slice(0, 4).map((tech, techIndex) => (
@@ -175,7 +171,6 @@ export default function Projects() {
                               {tech}
                             </span>
                           ))}
-                          {/* si hay mas tecnologias mostrar al hacer click */}
                           {showMoreTechnologies === index && (
                             <div className="flex flex-wrap gap-2">
                               {project.technologies.slice(4).map((tech, techIndex) => (
@@ -201,25 +196,24 @@ export default function Projects() {
                         </div>
                       </div>
 
-                      {/* Action Buttons */}
                       <div className="flex gap-3 mt-auto pt-4 border-t border-accent/10">
-                        {/* GitHub Button */}
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group/btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border-2 border-text-muted/30 text-text-muted hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300 hover:scale-105 hover:shadow-lg relative overflow-hidden"
-                          aria-label={`Ver código de ${project.title} en GitHub`}
-                        >
-                          <span className="absolute inset-0 bg-accent/5 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />
-                          <span className="relative z-10 group-hover/btn:rotate-12 transition-transform duration-300">
-                            <Github width={16} />
-                          </span>
-                          <span className="relative z-10">Código</span>
-                        </a>
+                        {project.link ? (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border-2 border-text-muted/30 text-text-muted hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300 hover:scale-105 hover:shadow-lg relative overflow-hidden"
+                            aria-label={`Ver código de ${project.title} en GitHub`}
+                          >
+                            <span className="absolute inset-0 bg-accent/5 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />
+                            <span className="relative z-10 group-hover/btn:rotate-12 transition-transform duration-300">
+                              <Github width={16} />
+                            </span>
+                            <span className="relative z-10">Código</span>
+                          </a>
+                        ) : null}
 
-                        {/* Demo Button */}
-                        {project.production && (
+                        {project.production && project.demo ? (
                           <a
                             href={project.demo}
                             target="_blank"
@@ -233,7 +227,13 @@ export default function Projects() {
                             </span>
                             <span className="relative z-10">Demo</span>
                           </a>
-                        )}
+                        ) : null}
+
+                        {!project.link && !(project.production && project.demo) ? (
+                          <p className="flex-1 text-center text-xs text-text-muted py-2.5">
+                            Repo privado · Disponible bajo petición
+                          </p>
+                        ) : null}
                       </div>
                     </div>
                   </div>
@@ -241,7 +241,6 @@ export default function Projects() {
               ))}
             </Swiper>
 
-            {/* Custom Navigation Buttons */}
             <button
               onClick={() => swiperInstance?.slidePrev()}
               className="hidden lg:flex absolute left-2 xl:left-0 top-1/2 -translate-y-1/2 xl:-translate-x-16 2xl:-translate-x-20 z-20 items-center justify-center w-11 h-11 xl:w-12 xl:h-12 rounded-full bg-linear-to-br from-accent to-accent-hover text-white border-2 border-accent shadow-lg shadow-accent/30 opacity-0 group-hover/swiper:opacity-100 transition-all duration-400 hover:scale-110 hover:shadow-xl hover:shadow-accent/50 hover:border-white group/btn"
@@ -266,10 +265,10 @@ export default function Projects() {
 
         <div className="mt-16 text-center animate-fade-in-up">
           <h3 className="flex justify-center pb-4 mx-auto text-text-muted text-sm md:text-base lg:text-lg mt-4">
-            ¿Quieres ver más?
+            ¿Quieres ver más código?
           </h3>
           <p className="text-text-muted text-sm md:text-base lg:text-lg mb-6 max-w-2xl mx-auto">
-            Visita mi perfil de GitHub para explorar más proyectos y colaboraciones.
+            En GitHub tienes el historial de commits, PRs y el resto de proyectos.
           </p>
           <a
             href="https://github.com/hectorlozgo"
@@ -278,7 +277,7 @@ export default function Projects() {
             className="inline-block px-6 py-3 text-sm font-semibold rounded-xl bg-accent hover:bg-accent-hover text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-accent/50"
             aria-label="Ver más proyectos en GitHub"
           >
-            Ver más proyectos
+            Ver GitHub
           </a>
         </div>
       </div>

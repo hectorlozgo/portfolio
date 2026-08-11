@@ -9,7 +9,7 @@ const EXPERIENCE_INITIAL_YEAR = 2024
 
 export default function About() {
   const currentYear = useCurrentYear()
-  const yearsOfExperience = currentYear - EXPERIENCE_INITIAL_YEAR
+  const yearsOfExperience = Math.max(currentYear - EXPERIENCE_INITIAL_YEAR, 1)
 
   return (
     <section id="about" className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden">
@@ -20,40 +20,36 @@ export default function About() {
               Sobre{' '}
               <span className="relative inline-block">
                 <span className="bg-linear-to-r from-accent via-accent-hover to-accent bg-clip-text text-transparent animate-pulse">
-                  Mí
+                  mí
                 </span>
                 <span className="absolute -bottom-2 left-0 w-full h-1 bg-linear-to-r from-transparent via-accent to-transparent rounded-full animate-scale-x" />
               </span>
             </h2>
             <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4">
-              No todo es código, son experiencias digitales que resuelven problemas reales.
+              Full Stack con foco en producto usable, código mantenible y entrega en producción.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div className="space-y-10">
               <h3 className="pt-16 text-xl md:text-2xl font-bold">
-                Desarrollador apasionado por crear soluciones digitales
+                React, Next.js y Node.js para productos web reales
               </h3>
               <p className="text-md max-w-xl leading-relaxed">
-                Especializado en el desarrollo de soluciones digitales de alto impacto, mi enfoque
-                se centra en la convergencia entre la{' '}
-                <span className="font-bold">robustez técnica</span> y una{' '}
-                <span className="font-bold">experiencia de usuario intuitiva</span>. No solo
-                construyo aplicaciones; diseño herramientas escalables que optimizan procesos y
-                potencian el crecimiento de cada proyecto.
+                Me especializo en el stack moderno de JavaScript/TypeScript: interfaces con{' '}
+                <span className="font-bold">React</span> y <span className="font-bold">Next.js</span>
+                , APIs con <span className="font-bold">Node.js</span> y datos en PostgreSQL o
+                MongoDB. Priorizo UX clara, código limpio y despliegues que el equipo pueda
+                mantener.
               </p>
               <p className="text-md max-w-xl leading-relaxed">
-                Mi metodología de trabajo prioriza el código limpio y arquitecturas sostenibles,
-                garantizando que cada línea de software sea una inversión a largo plazo. Me motiva
-                la resolución de desafíos complejos y la evolución constante dentro de un ecosistema
-                tecnológico en perpetua transformación.
+                He trabajado en landings con CMS (Sanity), dashboards operativos y apps de equipo con
+                Docker, colas (RabbitMQ) y monitoreo (Sentry). Me adapto rápido a código existente y
+                a flujos de colaboración con Git.
               </p>
               <p className="text-md max-w-xl leading-relaxed">
-                Actualmente me encuentro abierto a nuevas oportunidades laborales y colaboraciones
-                que me permitan seguir creciendo profesionalmente y aportar valor a proyectos
-                innovadores con impacto real. Si estás buscando un desarrollador comprometido, con
-                una visión estratégica y pasión por la excelencia técnica, no dudes en contactarme.
+                Busco un rol Full Stack (o Frontend fuerte) en equipo producto/ingeniería. Abierto a
+                remoto o híbrido desde Madrid. Si encajo con lo que necesitáis, hablemos.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-4">
@@ -63,7 +59,9 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-md text-text-main">Experiencia</p>
-                    <p className="font-semibold">{yearsOfExperience} Años</p>
+                    <p className="font-semibold">
+                      {yearsOfExperience}+ {yearsOfExperience === 1 ? 'año' : 'años'}
+                    </p>
                   </div>
                 </div>
 
@@ -73,7 +71,7 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-md text-text-main">Ubicación</p>
-                    <p className="font-semibold">Madrid</p>
+                    <p className="font-semibold">Madrid / Remoto</p>
                   </div>
                 </div>
               </div>

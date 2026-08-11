@@ -167,8 +167,7 @@ export default function Contact() {
               </span>
             </h2>
             <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-3xl mx-auto mt-4 opacity-90">
-              No dudes en contactarme. Estoy seguro que podemos impulsar el proyecto que tienes en
-              mente.
+              ¿Proceso de selección, oferta o colaboración? Escríbeme y te respondo en cuanto pueda.
             </p>
           </div>
         </div>
@@ -189,11 +188,11 @@ export default function Contact() {
 
         <div className="mt-16 text-center animate-fade-in-up">
           <h3 className="text-xl sm:text-xl md:text-2xl lg:text-3xl mb-4">
-            ¿Listo para llevar tu proyecto al siguiente nivel?
+            También en LinkedIn y GitHub
           </h3>
           <p className="text-text-muted text-sm md:text-base lg:text-lg max-w-2xl mx-auto mt-2 opacity-90">
-            Estoy aquí para ayudarte a transformar tus ideas en realidad. <br />
-            <span>¡Hablemos de tu próximo proyecto!</span>
+            Prefieres otro canal: perfil, email o el formulario de arriba. <br />
+            <span>Abierto a roles Full Stack / Frontend en Madrid o remoto.</span>
           </p>
           <span className="pt-8 flex justify-center">
             <Socials />

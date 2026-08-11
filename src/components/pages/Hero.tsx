@@ -45,21 +45,23 @@ export default function Hero() {
         </div>
 
         <div className="space-y-6 animate-fade-in-up">
+          <p className="text-sm font-medium tracking-wide text-accent uppercase">
+            Abierto a oportunidades · Madrid / Remoto
+          </p>
           <h1 className="text-4xl sm:text-4xl md:text-5xl font-bold leading-tight">
             Héctor Lozano <br />
             <span className="text-transparent text-3xl sm:text-4xl bg-clip-text bg-linear-to-r from-cyan-400 to-blue-600">
-              Desarrollador Web Full Stack
+              Desarrollador Full Stack
             </span>
           </h1>
           <p className="text-xl max-w-lg">
-            Transformo ideas en experiencias digitales excepcionales. Creación de aplicaciones web
-            modernas, escalables y de alto rendimiento. Apasionado por la optimización y la mejora
-            continua.
+            Construyo aplicaciones web con React, Next.js y Node.js: desde landings en producción
+            hasta paneles y APIs con PostgreSQL, Docker y buenas prácticas de producto.
           </p>
 
           {/* Tech Stack Pills */}
           <div className="flex flex-wrap gap-3 font-mono">
-            {['React', 'Next.js', 'TailwindCSS', 'TypeScript', 'Node.js'].map((tech) => (
+            {['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL'].map((tech) => (
               <span
                 key={tech}
                 className="px-4 py-2 rounded-lg bg-secondary/45 border-2 border-accent/30 text-text-main text-sm font-medium hover:border-accent hover:bg-accent/10 transition-all duration-300"
@@ -74,10 +76,10 @@ export default function Hero() {
       {/* CTA */}
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in-up text-center mt-8 md:mt-0">
         <h2 className="flex justify-center pb-2 mx-auto text-text-muted text-sm md:text-base lg:text-lg xl:text-xl">
-          ¿Tienes un proyecto en mente o quieres impulsar tu negocio?
+          ¿Buscas un perfil Full Stack para tu equipo?
         </h2>
         <p className="text-text-muted text-sm md:text-base lg:text-lg mb-6 max-w-2xl mx-auto">
-          Descubre mis proyectos destacados o envíame un mensaje.
+          Revisa proyectos reales o escríbeme: respondo rápido a propuestas de empleo y colaboración.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <button
@@ -85,7 +87,7 @@ export default function Hero() {
             aria-label="Ver proyectos destacados"
             className="inline-flex items-center px-6 py-3 text-base font-medium rounded-2xl shadow-sm text-white bg-linear-to-r from-cyan-500 to-blue-500 transition-all duration-300 hover:from-cyan-600 hover:to-blue-600 hover:-translate-y-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500"
           >
-            Ver Proyectos
+            Ver proyectos
           </button>
           <button
             onClick={() => handleScrollTo('contact')}
