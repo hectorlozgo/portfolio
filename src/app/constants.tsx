@@ -84,6 +84,20 @@ export const PROJECTS = [
     production: false
   },
   {
+    title: 'Jobtivo',
+    description:
+      'App de control de horas: actividades y tipos de hora configurables, tarifas, retención, SS estimada y exportación CSV/PDF.',
+    impact:
+      'Producto full-stack multi-usuario con aislamiento de datos por cuenta, validación en servidor y estimación de bruto/neto a partir de horas y tarifas.',
+    solutions:
+      'Next.js App Router, Prisma y PostgreSQL, Auth.js (email/contraseña y Google) y SWR con mutaciones optimistas. Calendario mes/semana/día, panel de liquidación orientativo, PWA y gestión de actividades y tarifas configurables por el usuario.',
+    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1787081519/jobtivo_dw1t0l.png',
+    link: 'https://github.com/hectorlozgo/jobtivo',
+    demo: 'https://jobtivo.vercel.app',
+    technologies: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js'],
+    production: true
+  },
+  {
     title: 'Sergio Fuentes Trainer',
     description:
       'Web profesional para entrenador personal: servicios, testimonios y captación de clientes, con CMS editable.',
@@ -128,20 +142,6 @@ export const PROJECTS = [
     link: 'https://github.com/hectorlozgo/monorepo-starter',
     demo: '',
     technologies: ['Node.js', 'Express', 'React', 'TypeScript', 'Docker', 'Commitlint'],
-    production: false
-  },
-  {
-    title: 'Nodepop',
-    description:
-      'SPA de anuncios tipo marketplace: búsqueda, filtros, autenticación y gestión de usuarios.',
-    impact: 'Proyecto formativo que consolida React, Redux y consumo de API REST.',
-    solutions:
-      'Frontend con React y Redux Toolkit, autenticación, listados filtrables y Docker. Enfocado en patrones de estado y arquitectura de SPA.',
-    image:
-      'https://opengraph.githubassets.com/1/hectorlozgo/nodepop-react-redux',
-    link: 'https://github.com/hectorlozgo/nodepop-react-redux',
-    demo: '',
-    technologies: ['React', 'Redux', 'TailwindCSS', 'API REST', 'Docker'],
     production: false
   }
 ]
