@@ -1,15 +1,70 @@
 'use client'
 
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Pagination } from 'swiper/modules'
 import type { Swiper as SwiperType } from 'swiper'
 import { ExternalLink, Github, ArrowLeft, ArrowRight, ArrowDown } from '@/icons'
 import { PROJECTS } from '@/app/constants'
+import { cn } from '@/lib/utils'
 
 import 'swiper/css'
 import 'swiper/css/pagination'
+
+function ExpandableText({
+  text,
+  className,
+  collapsedClassName,
+  wrapperClassName,
+  onToggle
+}: {
+  text: string
+  className: string
+  collapsedClassName: string
+  wrapperClassName?: string
+  onToggle?: () => void
+}) {
+  const ref = useRef<HTMLParagraphElement>(null)
+  const [expanded, setExpanded] = useState(false)
+  const [truncated, setTruncated] = useState(false)
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const measure = () => {
+      if (expanded) return
+      setTruncated(el.scrollHeight - el.clientHeight > 1)
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [text, expanded, collapsedClassName])
+
+  return (
+    <div className={wrapperClassName}>
+      <p ref={ref} className={cn(className, !expanded && collapsedClassName)}>
+        {text}
+      </p>
+      {(truncated || expanded) && (
+        <button
+          type="button"
+          className="mt-1 text-xs font-semibold text-accent hover:underline cursor-pointer"
+          onClick={() => {
+            setExpanded((current) => !current)
+            onToggle?.()
+          }}
+          aria-expanded={expanded}
+        >
+          {expanded ? 'Ver menos' : 'Ver más'}
+        </button>
+      )}
+    </div>
+  )
+}
 
 export default function Projects() {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null)
@@ -91,9 +146,9 @@ export default function Projects() {
               className="projects-swiper pb-16!"
             >
               {PROJECTS.map((project, index) => (
-                <SwiperSlide key={index} className="h-auto pb-4">
+                <SwiperSlide key={index} className="flex! h-auto! pb-4">
                   <div
-                    className="group/card relative overflow-hidden h-full mt-2 flex flex-col rounded-2xl bg-secondary/40 backdrop-blur-md border border-accent/10 hover:border-accent/30 shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
+                    className="group/card relative overflow-hidden h-full w-full mt-2 flex flex-col rounded-2xl bg-secondary/40 backdrop-blur-md border border-accent/10 hover:border-accent/30 shadow-xl hover:shadow-2xl hover:shadow-accent/20 transition-all duration-500 hover:-translate-y-2 animate-fade-in-up"
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
                     <div className="absolute inset-0 bg-linear-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" />
@@ -125,14 +180,26 @@ export default function Projects() {
                       </h3>
 
                       {project.impact && (
-                        <p className="text-sm font-medium text-accent mb-3 leading-snug">
-                          {project.impact}
-                        </p>
+                        <ExpandableText
+                          text={project.impact}
+                          className="text-sm font-medium text-accent leading-5"
+                          collapsedClassName="line-clamp-3 h-15 overflow-hidden"
+                          wrapperClassName="mb-3"
+                          onToggle={() => {
+                            requestAnimationFrame(() => swiperInstance?.update())
+                          }}
+                        />
                       )}
 
-                      <p className="text-sm sm:text-sm md:text-base text-text-muted mb-5 line-clamp-2 leading-relaxed grow">
-                        {project.description}
-                      </p>
+                      <ExpandableText
+                        text={project.description}
+                        className="text-sm md:text-base text-text-muted leading-5"
+                        collapsedClassName="line-clamp-2 h-10 overflow-hidden"
+                        wrapperClassName="mb-5"
+                        onToggle={() => {
+                          requestAnimationFrame(() => swiperInstance?.update())
+                        }}
+                      />
 
                       {project.solutions && (
                         <div className="mb-5">
@@ -153,14 +220,14 @@ export default function Projects() {
                             )}
                           </button>
                           {showSolutions === index && (
-                            <p className="text-sm text-text-muted leading-relaxed">
+                            <p className="text-sm text-text-muted leading-relaxed max-h-24 overflow-y-auto pr-1">
                               {project.solutions}
                             </p>
                           )}
                         </div>
                       )}
 
-                      <div className="mb-5">
+                      <div className="mb-5 mt-auto">
                         <div className="flex flex-wrap gap-2">
                           {project.technologies.slice(0, 4).map((tech, techIndex) => (
                             <span
