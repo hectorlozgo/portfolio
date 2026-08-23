@@ -9,7 +9,7 @@ interface MenuToggleProps {
 
 export const MenuToggle = ({ isOpen, setIsOpen }: MenuToggleProps) => {
   return (
-    <div className="lg:hidden flex items-center gap-8">
+    <div className="lg:hidden flex items-center gap-2 sm:gap-4">
       <ThemeToggle />
       <Tooltip>
         <TooltipTrigger asChild>

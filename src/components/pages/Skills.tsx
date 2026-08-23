@@ -14,17 +14,16 @@ interface Props extends React.HTMLAttributes<HTMLDivElement> {
 
 export default function Skill({ title, titleSpan, skills }: Props) {
   return (
-    <section id="skills" className="py-2 md:py-4 max-w-7xl">
+    <section className="py-2 md:py-4">
       <div className="relative z-10 pt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-md text-2xl pb-2 sm:text-2xl md:text-3xl text-center mb-2">
+        <h3 className="text-md text-2xl pb-2 sm:text-2xl md:text-3xl text-center mb-2">
             {title} <span className="text-accent">{titleSpan}</span>
           </h3>
 
           <Marquee
             speed={50}
             gradient={true}
-            gradientColor="var(--background)"
+            gradientColor="var(--color-primary)"
             autoFill
             pauseOnHover
             className="bg-blue-200/10 p-1 items-center"
@@ -53,7 +52,6 @@ export default function Skill({ title, titleSpan, skills }: Props) {
               )
             })}
           </Marquee>
-        </div>
       </div>
     </section>
   )

@@ -4,8 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowDown } from '@/icons'
 import DownloadResume from '@/components/ui/download-resume'
 
-const INTRO_SESSION_KEY = 'intro-overlay-seen'
-
 export default function IntroOverlay() {
   const [isVisible, setIsVisible] = useState(true)
   const [isExiting, setIsExiting] = useState(false)
@@ -17,27 +15,9 @@ export default function IntroOverlay() {
     totalDelta: 0
   })
 
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem(INTRO_SESSION_KEY) === '1') {
-        dismissedRef.current = true
-        setIsVisible(false)
-        document.documentElement.style.overflow = ''
-        document.body.style.overflow = ''
-      }
-    } catch {
-      // sessionStorage no disponible
-    }
-  }, [])
-
   const dismiss = useCallback(() => {
     if (dismissedRef.current) return
     dismissedRef.current = true
-    try {
-      sessionStorage.setItem(INTRO_SESSION_KEY, '1')
-    } catch {
-      // ignore
-    }
     setIsExiting(true)
   }, [])
 
@@ -150,30 +130,32 @@ export default function IntroOverlay() {
   return (
     <div
       onTransitionEnd={handleTransitionEnd}
-      className={`intro-overlay-active fixed inset-0 z-100 flex flex-col items-center justify-center bg-slate-900 text-white transition-all duration-700 ease-[cubic-bezier(0.43,0.13,0.23,0.96)] ${
+      className={`intro-overlay-active fixed inset-0 z-100 flex flex-col items-center bg-slate-900 text-white transition-all duration-700 ease-[cubic-bezier(0.43,0.13,0.23,0.96)] pt-[env(safe-area-inset-top)] ${
         isExiting ? 'opacity-0 -translate-y-full' : 'opacity-100 translate-y-0'
       }`}
     >
-      <div className="text-center space-y-6 p-4 animate-intro-content">
-        <p className="font-serif text-4xl md:text-6xl font-bold leading-tight tracking-tight">
-          Héctor Lozano
-        </p>
-        <div
-          className="h-1 w-20 bg-cyan-500 mx-auto rounded-full animate-intro-line"
-          style={{ transformOrigin: 'left' }}
-        />
-        <p className="text-lg md:text-xl text-slate-400 font-mono">Full Stack Developer</p>
-        <p className="text-sm md:text-base text-slate-500 max-w-md mx-auto">
-          React · Next.js · Node.js · Abierto a oportunidades
-        </p>
-        <div className="pt-4">
-          <DownloadResume />
+      <div className="relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-6">
+        <div className="text-center space-y-6 animate-intro-content">
+          <p className="font-serif text-4xl md:text-6xl font-bold leading-tight tracking-tight">
+            Héctor Lozano
+          </p>
+          <div
+            className="h-1 w-20 bg-cyan-500 mx-auto rounded-full animate-intro-line"
+            style={{ transformOrigin: 'left' }}
+          />
+          <p className="text-lg md:text-xl text-slate-400 font-mono">Full Stack Developer</p>
+          <p className="text-sm md:text-base text-slate-500 max-w-md mx-auto">
+            React · Next.js · Node.js · Abierto a oportunidades
+          </p>
+          <div className="pt-4">
+            <DownloadResume />
+          </div>
         </div>
       </div>
 
       <button
         onClick={dismiss}
-        className="absolute bottom-12 text-slate-200 flex flex-col items-center gap-2 hover:text-white transition-colors group cursor-pointer"
+        className="relative z-10 mb-12 shrink-0 text-slate-200 flex flex-col items-center gap-2 hover:text-white transition-colors group cursor-pointer pb-[env(safe-area-inset-bottom)]"
         aria-label="Entrar al portfolio"
       >
         <p className="text-sm tracking-widest font-medium">ENTRAR AL PORTFOLIO</p>

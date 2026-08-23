@@ -12,7 +12,7 @@ export default function About() {
   const yearsOfExperience = Math.max(currentYear - EXPERIENCE_INITIAL_YEAR, 1)
 
   return (
-    <section id="about" className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden">
+    <section id="about" className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden scroll-mt-28">
       <div className="relative z-10 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up">
@@ -32,7 +32,7 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div className="space-y-10">
-              <h3 className="pt-16 text-xl md:text-2xl font-bold">
+              <h3 className="pt-4 md:pt-16 text-xl md:text-2xl font-bold">
                 React, Next.js y Node.js para productos web reales
               </h3>
               <p className="text-md max-w-xl leading-relaxed">

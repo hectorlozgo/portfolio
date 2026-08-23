@@ -164,15 +164,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         aria-labelledby={titleId}
         className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-secondary border border-accent/20 shadow-2xl p-5 sm:p-7"
       >
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-3 right-3 inline-flex items-center justify-center w-10 h-10 rounded-full text-text-muted hover:text-accent hover:bg-accent/10 transition-colors cursor-pointer"
-          aria-label="Cerrar"
-        >
-          <Close />
-        </button>
-
         <div className="relative aspect-16/10 overflow-hidden rounded-xl mb-5 bg-secondary">
           <Image
             src={project.image}
@@ -181,6 +172,14 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             className="object-cover object-top"
             sizes="(max-width: 768px) 100vw, 672px"
           />
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute top-3 right-3 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/60 text-white shadow-lg backdrop-blur-sm ring-1 ring-white/25 hover:bg-black/80 transition-colors cursor-pointer"
+            aria-label="Cerrar"
+          >
+            <Close />
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -262,7 +261,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden"
+      className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden scroll-mt-28"
     >
       <div className="relative z-10 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -281,7 +280,7 @@ export default function Projects() {
             </p>
           </div>
 
-          <div className="relative group/swiper">
+          <div className="relative group/swiper md:px-14">
             <Swiper
               modules={[Autoplay, Pagination]}
               spaceBetween={16}
@@ -329,7 +328,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => swiperInstance?.slidePrev()}
-              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-11 h-11 rounded-full bg-accent text-white border-2 border-accent shadow-lg shadow-accent/30 xl:-translate-x-14 2xl:-translate-x-18 opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300"
+              className="hidden md:flex absolute left-1.5 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-11 h-11 rounded-full bg-accent text-white border-2 border-accent shadow-lg shadow-accent/30 opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300"
               aria-label="Proyecto anterior"
             >
               <ArrowLeft width={22} />
@@ -337,7 +336,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => swiperInstance?.slideNext()}
-              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-11 h-11 rounded-full bg-accent text-white border-2 border-accent shadow-lg shadow-accent/30 xl:translate-x-14 2xl:translate-x-18 opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300"
+              className="hidden md:flex absolute right-1.5 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-11 h-11 rounded-full bg-accent text-white border-2 border-accent shadow-lg shadow-accent/30 opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300"
               aria-label="Proyecto siguiente"
             >
               <ArrowRight width={22} />

@@ -153,7 +153,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden">
+    <section id="contact" className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden scroll-mt-28">
       <div className="relative z-10 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up">
