@@ -71,24 +71,9 @@ export const SKILLS_TOOLS: SkillsKey[] = [
 
 export const PROJECTS = [
   {
-    title: 'Flowkan',
-    description:
-      'App de gestión de tareas en equipo (Kanban) con drag & drop, notificaciones en tiempo real y generación de tareas con IA.',
-    impact: 'Arquitectura Full Stack con colas, IA y monitoreo en un producto colaborativo.',
-    solutions:
-      'Frontend en React y backend en Express con PostgreSQL. Docker para entornos reproducibles, OpenRouter para IA generativa, RabbitMQ para colas asíncronas y Sentry para errores en producción.',
-    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771708268/flowkan_c5u1rc.png',
-    link: 'https://github.com/hectorlozgo/flowkan',
-    demo: '',
-    technologies: ['React', 'Express', 'PostgreSQL', 'Docker', 'RabbitMQ', 'Sentry'],
-    production: false
-  },
-  {
     title: 'Jobtivo',
-    description:
-      'App de control de horas: actividades y tipos de hora configurables, tarifas, retención, SS estimada y exportación CSV/PDF.',
-    impact:
-      'Producto full-stack multi-usuario con aislamiento de datos por cuenta, validación en servidor y estimación de bruto/neto a partir de horas y tarifas.',
+    description: 'App de control de horas y liquidación para autónomos.',
+    impact: 'Multi-usuario, datos aislados por cuenta y estimación de bruto/neto.',
     solutions:
       'Next.js App Router, Prisma y PostgreSQL, Auth.js (email/contraseña y Google) y SWR con mutaciones optimistas. Calendario mes/semana/día, panel de liquidación orientativo, PWA y gestión de actividades y tarifas configurables por el usuario.',
     image:
@@ -100,9 +85,8 @@ export const PROJECTS = [
   },
   {
     title: 'Sergio Fuentes Trainer',
-    description:
-      'Web profesional para entrenador personal: servicios, testimonios y captación de clientes, con CMS editable.',
-    impact: 'El cliente actualiza contenido sin depender de un desarrollador; web en producción.',
+    description: 'Web para entrenador personal: servicios, testimonios y captación.',
+    impact: 'El cliente actualiza el contenido sin depender de un desarrollador.',
     solutions:
       'Landing con Next.js y TailwindCSS, SEO y conversión. Sanity CMS para que el cliente gestione servicios, testimonios y promociones sin conocimientos técnicos.',
     image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771528130/sft_r5ktdf.png',
@@ -112,10 +96,21 @@ export const PROJECTS = [
     production: true
   },
   {
+    title: 'Flowkan',
+    description: 'Kanban de equipo con drag & drop, tiempo real e IA.',
+    impact: 'Tablero colaborativo con notificaciones y tareas generadas por IA.',
+    solutions:
+      'Frontend en React y backend en Express con PostgreSQL. Docker para entornos reproducibles, OpenRouter para IA generativa, RabbitMQ para colas asíncronas y Sentry para errores en producción.',
+    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1771708268/flowkan_c5u1rc.png',
+    link: 'https://github.com/hectorlozgo/flowkan',
+    demo: '',
+    technologies: ['React', 'Express', 'PostgreSQL', 'Docker', 'RabbitMQ', 'Sentry'],
+    production: false
+  },
+  {
     title: 'Dashboard SusNails',
-    description:
-      'Panel interno para gestionar citas, clientes y servicios de manicura a domicilio.',
-    impact: 'CRUD completo con auth y datos en tiempo casi real para operación diaria.',
+    description: 'Panel interno de citas, clientes y servicios a domicilio.',
+    impact: 'Operación diaria con autenticación y datos casi en tiempo real.',
     solutions:
       'Dashboard con Next.js, PostgreSQL, Docker y TanStack Query para sincronizar estado con el backend. Autenticación segura y flujos CRUD de servicios, clientes y citas.',
     image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1773446599/dashboard_iuhjjt.png',
@@ -133,9 +128,8 @@ export const PROJECTS = [
   },
   {
     title: 'Boilerplate MonoRepo',
-    description:
-      'Starter Full Stack en monorepo para arrancar proyectos con la misma base de tooling y estructura.',
-    impact: 'Estandariza arranque de apps: menos setup, mismas convenciones de código y CI.',
+    description: 'Starter Full Stack en monorepo para arrancar proyectos.',
+    impact: 'Menos setup, mismas convenciones de código y CI.',
     solutions:
       'Workspaces con Node.js, Express, React y TypeScript. Docker, Commitlint y configuración inicial para buenas prácticas desde el día uno.',
     image:
