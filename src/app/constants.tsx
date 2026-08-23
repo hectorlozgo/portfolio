@@ -91,7 +91,8 @@ export const PROJECTS = [
       'Producto full-stack multi-usuario con aislamiento de datos por cuenta, validación en servidor y estimación de bruto/neto a partir de horas y tarifas.',
     solutions:
       'Next.js App Router, Prisma y PostgreSQL, Auth.js (email/contraseña y Google) y SWR con mutaciones optimistas. Calendario mes/semana/día, panel de liquidación orientativo, PWA y gestión de actividades y tarifas configurables por el usuario.',
-    image: 'https://res.cloudinary.com/duyt3hkuw/image/upload/v1787081519/jobtivo_dw1t0l.png',
+    image:
+      'https://res.cloudinary.com/duyt3hkuw/image/upload/v1787485964/6caf7e2f-927e-420d-9f3c-8cac418f6427.png',
     link: 'https://github.com/hectorlozgo/jobtivo',
     demo: 'https://jobtivo.vercel.app',
     technologies: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js'],
