@@ -31,7 +31,7 @@ export default function DownloadResume({
               <Download />
             </a>
           </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={6}>
+          <TooltipContent side="bottom" className="text-white" sideOffset={6}>
             <p>Descargar CV en PDF</p>
           </TooltipContent>
         </Tooltip>
