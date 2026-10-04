@@ -28,19 +28,19 @@ export const SOCIALS_ITEMS = [
 export const TIMELINE = [
   {
     year: new Date().getFullYear().toString(),
-    text: 'Desarrollador Full Stack freelance',
+    text: 'Desarrollador Full Stack independiente',
     description:
-      'Entrego webs y paneles a medida para clientes de fitness, estética y retail: landing pages orientadas a conversión, CMS para autonomía del cliente y dashboards de gestión operativa.'
+      'Creación independiente de aplicaciones web modernas para problemas reales: landings, dashboards de gestión de negocio, registro de horas y liquidación, entre otras.'
   },
   {
     year: '2025',
-    text: 'Profundización Full Stack (React, Node, cloud)',
+    text: 'Desarrollo Web Full Stack (React, Next.js, TypeScript, Node.js, PostgreSQL, MongoDB, Docker, RabbitMQ, Sentry)',
     description:
       'Profundicé en TypeScript, React y Node.js con foco en arquitectura escalable: Docker, despliegues en AWS, colas con RabbitMQ, PostgreSQL/MongoDB y monitoreo con Sentry en proyectos reales de equipo.'
   },
   {
     year: '2022',
-    text: 'Formación intensiva Full Stack',
+    text: 'Formación intensiva desde cero en Desarrollo Full Stack',
     description:
       'Bases sólidas de ingeniería web: JavaScript/TypeScript, APIs REST, bases de datos y buenas prácticas de colaboración con Git. Punto de partida de mi carrera como desarrollador.'
   }

@@ -4,6 +4,7 @@ import Timeline from '@/components/ui/timeline'
 import Skills from '@/components/pages/Skills'
 import { SKILLS_ITEMS, SKILLS_TOOLS } from '@/app/constants'
 import { useCurrentYear } from '@/hooks/use-current-year'
+import AboutHighlight from '@/components/ui/about-highlight'
 
 const EXPERIENCE_INITIAL_YEAR = 2024
 
@@ -12,7 +13,10 @@ export default function About() {
   const yearsOfExperience = Math.max(currentYear - EXPERIENCE_INITIAL_YEAR, 1)
 
   return (
-    <section id="about" className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden scroll-mt-28">
+    <section
+      id="about"
+      className="relative py-16 md:py-24 lg:py-32 min-h-screen overflow-hidden scroll-mt-28"
+    >
       <div className="relative z-10 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up">
@@ -33,47 +37,27 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div className="space-y-10">
               <h3 className="pt-4 md:pt-16 text-xl md:text-2xl font-bold">
-                React, Next.js y Node.js para productos web reales
+                Aplicaciones modernas para problemas reales
               </h3>
               <p className="text-md max-w-xl leading-relaxed">
-                Me especializo en el stack moderno de JavaScript/TypeScript: interfaces con{' '}
-                <span className="font-bold">React</span> y <span className="font-bold">Next.js</span>
-                , APIs con <span className="font-bold">Node.js</span> y datos en PostgreSQL o
-                MongoDB. Priorizo UX clara, código limpio y despliegues que el equipo pueda
-                mantener.
+                Me especializo en el stack moderno de TypeScript: interfaces con{' '}
+                <span className="font-bold">React</span> y{' '}
+                <span className="font-bold">Next.js</span>, APIs REST con{' '}
+                <span className="font-bold">Node.js</span> y base de datos en PostgreSQL o MongoDB.
+                Priorizo UX clara, código limpio y despliegues en producción.
               </p>
               <p className="text-md max-w-xl leading-relaxed">
-                He trabajado en landings con CMS (Sanity), dashboards operativos y apps de equipo con
-                Docker, colas (RabbitMQ) y monitoreo (Sentry). Me adapto rápido a código existente y
-                a flujos de colaboración con Git.
-              </p>
-              <p className="text-md max-w-xl leading-relaxed">
-                Busco un rol Full Stack (o Frontend fuerte) en equipo producto/ingeniería. Abierto a
-                remoto o híbrido desde Madrid. Si encajo con lo que necesitáis, hablemos.
+                Ejemplos de aplicaciones que he creado: landings con CMS, dashboards operativos y
+                apps de equipo con Docker, colas de trabajo y monitorización.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-secondary rounded-lg text-accent">
-                    <Briefcase />
-                  </div>
-                  <div>
-                    <p className="text-md text-text-main">Experiencia</p>
-                    <p className="font-semibold">
-                      {yearsOfExperience}+ {yearsOfExperience === 1 ? 'año' : 'años'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-secondary rounded-lg text-accent">
-                    <Map />
-                  </div>
-                  <div>
-                    <p className="text-md text-text-main">Ubicación</p>
-                    <p className="font-semibold">Madrid / Remoto</p>
-                  </div>
-                </div>
+                <AboutHighlight
+                  title="Experiencia Full Stack - Proyectos independientes"
+                  description={`+${yearsOfExperience} ${yearsOfExperience === 1 ? 'año' : 'años'}`}
+                  icon={<Briefcase />}
+                />
+                <AboutHighlight title="Ubicación" description="Madrid / Remoto" icon={<Map />} />
               </div>
             </div>
 
